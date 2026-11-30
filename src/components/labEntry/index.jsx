@@ -1,9 +1,12 @@
+import CapacitySection from "@/components/labEntry/capacitySection";
 import EnvironmentSection from "@/components/labEntry/environmentSection";
 import HeaderSection from "@/components/labEntry/headerSection";
+import PrecautionSection from "@/components/labEntry/precautionSection";
 import SpecSection from "@/components/labEntry/specSection";
-import { LAB_ENTRY_DESCRIPTION } from "@/constants/labEntryDescription";
+import SummarySection from "@/components/labEntry/summarySection";
 import { useState } from "react";
 import * as S from "./styles";
+import SubmitSection from "./submitSection";
 
 const LabEntry = () => {
     const [env, setEnv] = useState("ubuntu-basic");
@@ -13,6 +16,8 @@ const LabEntry = () => {
         <S.Container>
             <S.SubContainer>
                 <HeaderSection />
+                <CapacitySection />
+                <PrecautionSection />
                 <EnvironmentSection
                     env={env}
                     setEnv={setEnv}
@@ -21,19 +26,14 @@ const LabEntry = () => {
                     spec={spec}
                     setSpec={setSpec}
                 />
-                <S.PrecautionList>
-                    {LAB_ENTRY_DESCRIPTION.map((item, idx) => (
-                        <S.PrecautionItem key={idx}>
-                            <S.PrecautionNumber>
-                                {String(idx + 1).padStart(2, "0")}
-                            </S.PrecautionNumber>
-
-                            <span className="typo-content-2">
-                                {item}
-                            </span>
-                        </S.PrecautionItem>
-                    ))}
-                </S.PrecautionList>
+                <SummarySection
+                    env={env}
+                    spec={spec}
+                />
+                <SubmitSection
+                    env={env}
+                    spec={spec}
+                />
             </S.SubContainer>
         </S.Container>
     );

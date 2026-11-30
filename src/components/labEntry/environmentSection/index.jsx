@@ -6,16 +6,14 @@ const EnvironmentSection = ({ env, setEnv }) => {
 
     const handleEnvironmentClick = (item) => {
         if (!item.enabled) return;
-
         setEnv(item.key);
     };
 
     return (
         <S.Container>
-            <p
-                className="typo-title-1"
-                style={{ color: "var(--color-text-primary)" }}
-            >실습 환경 선택</p>
+            <p className="typo-title-1">
+                실습 환경 선택
+            </p>
 
             <S.EnvironmentArea>
                 {ENVIRONMENT.map((e) => {
@@ -24,104 +22,54 @@ const EnvironmentSection = ({ env, setEnv }) => {
                     return (
                         <S.EnvironmentItem
                             key={e.key}
+                            type="button"
                             disabled={!e.enabled}
-                            onClick={() => handleEnvironmentClick(e)}
                             $isSelected={isSelected}
-                            style={{
-                                cursor: e.enabled ? "pointer" : "not-allowed",
-                                opacity: e.enabled ? 1 : 0.6
-                            }}
+                            onClick={() => handleEnvironmentClick(e)}
+                            aria-pressed={isSelected}
                         >
-                            <span
-                                className="typo-content-4"
-                                style={{
-                                    display: "inline-block",
-                                    width: "fit-content",
-                                    padding: "4px 8px",
-                                    marginBottom: "8px",
-                                    borderRadius: "4px",
-                                    color: e.enabled
-                                        ? "var(--color-primary)"
-                                        : "var(--color-text-default)",
-                                    backgroundColor: e.enabled
-                                        ? "var(--color-primary-bg)"
-                                        : "var(--color-bg-subtle)"
-                                }}
-                            >
-                                {e.enabled ? "사용 가능" : "준비 중"}
-                            </span>
+                            <S.ItemHeader>
+                                <S.EnvironmentInfo>
+                                    <S.EnvironmentName>
+                                        {e.distribution}
+                                    </S.EnvironmentName>
 
-                            <p
-                                className="typo-title-1"
-                                style={{ textAlign: "left" }}
-                            >
-                                {e.distribution}
-                            </p>
+                                    <S.Version>
+                                        {e.version}
+                                    </S.Version>
+                                </S.EnvironmentInfo>
 
-                            <p
-                                className="typo-content-1"
-                                style={{
-                                    textAlign: "left",
-                                    color: "var(--color-text-default)"
-                                }}
-                            >
-                                {e.distribution} {e.version}
-                            </p>
-
-                            <div
-                                style={{
-                                    display: "flex",
-                                    gap: "16px",
-                                    marginTop: "auto",
-                                    width: "100%",
-                                    flexWrap: "wrap"
-                                }}
-                            >
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        gap: "4px",
-                                        width: "fit-content",
-                                        whiteSpace: "nowrap"
-                                    }}
+                                <S.Status
+                                    $enabled={e.enabled}
+                                    $isSelected={isSelected}
                                 >
-                                    <span
-                                        className="typo-content-3"
-                                        style={{ color: "var(--color-text-label)" }}
-                                    >
-                                        Shell
-                                    </span>
-                                    <span
-                                        className="typo-content-3"
-                                        style={{ color: "var(--color-text-default)" }}
-                                    >
+                                    {!e.enabled
+                                        ? "준비 중"
+                                        : isSelected
+                                            ? "선택됨"
+                                            : "사용 가능"}
+                                </S.Status>
+                            </S.ItemHeader>
+
+                            <S.ItemDetails>
+                                <S.DetailRow>
+                                    <S.DetailLabel>
+                                        기본 셸
+                                    </S.DetailLabel>
+                                    <S.DetailValue>
                                         {e.shell}
-                                    </span>
-                                </div>
+                                    </S.DetailValue>
+                                </S.DetailRow>
 
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        gap: "4px",
-                                        whiteSpace: "nowrap"
-                                    }}
-                                >
-                                    <span
-                                        className="typo-content-3"
-                                        style={{ color: "var(--color-text-label)" }}
-                                    >
-                                        Package
-                                    </span>
-                                    <span
-                                        className="typo-content-3"
-                                        style={{ color: "var(--color-text-default)" }}
-                                    >
+                                <S.DetailRow>
+                                    <S.DetailLabel>
+                                        패키지 구성
+                                    </S.DetailLabel>
+                                    <S.DetailValue>
                                         {e.packageSet}
-                                    </span>
-                                </div>
-                            </div>
+                                    </S.DetailValue>
+                                </S.DetailRow>
+                            </S.ItemDetails>
                         </S.EnvironmentItem>
                     );
                 })}
