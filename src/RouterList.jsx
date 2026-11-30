@@ -17,6 +17,8 @@ import GuideContentPage from "@/pages/guide/content";
 import GuidePage from "@/pages/guide/intro";
 import HomePage from "@/pages/home";
 import ItemPage from "@/pages/item";
+import LabEntryPage from "@/pages/lab/entry";
+import LabPracticePage from "@/pages/lab/practice";
 import MyPage from "@/pages/my";
 import ProblemRequestPage from "@/pages/problem/request";
 import ProblemReviewPage from "@/pages/problem/review";
@@ -86,6 +88,19 @@ export const RouterList = () => [
       {
         path: "/exam/result/:examSessionId",
         element: <ExamResultPage />
+      },
+
+      {
+        path: "/lab",
+        element: <Navigate to="/lab/entry" replace />
+      },
+      {
+        path: "/lab/entry",
+        element: <LabEntryPage />
+      },
+      {
+        path: "/lab/practice",
+        element: <LabPracticePage />
       },
 
       {
