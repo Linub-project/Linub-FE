@@ -27,6 +27,7 @@ import SupportViewPage from "@/pages/support/view";
 import SupportWritePage from "@/pages/support/write";
 import WrongPage from "@/pages/wrong";
 import { createBrowserRouter, Navigate } from "react-router-dom";
+import LabEntryPage from "./pages/lab/entry";
 
 export const RouterList = () => [
   {
@@ -86,6 +87,19 @@ export const RouterList = () => [
       {
         path: "/exam/result/:examSessionId",
         element: <ExamResultPage />
+      },
+
+      {
+        path: "/lab",
+        element: <Navigate to="/lab/entry" replace />
+      },
+      {
+        path: "/lab/entry",
+        element: <LabEntryPage />
+      },
+      {
+        path: "/lab/practice/:id",
+        element: <LabEntryPage />
       },
 
       {
