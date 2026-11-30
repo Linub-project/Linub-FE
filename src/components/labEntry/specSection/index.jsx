@@ -1,40 +1,42 @@
 
-import { SPEC } from "@/constants/spec";
 import * as S from "./styles";
 
-const SpecSection = ({ spec, setSpec }) => {
+const SpecSection = ({ selectedSpec, setSelectedSpec, specs }) => {
 
     const handleSpecClick = (item) => {
         if (!item.enabled) return;
-
-        setSpec(item.key);
+        setSelectedSpec(item);
     };
+
+    if(!specs) {
+        return;
+    }
 
     return (
         <S.Container>
             <p className="typo-title-1">실습 사양 선택</p>
 
             <S.SpecArea>
-                {SPEC.map((e) => {
-                    const isSelected = spec === e.key;
+                {specs.map((s) => {
+                    const isSelected = selectedSpec?.key === s.key;
 
                     return (
                         <S.SpecItem
-                            key={e.key}
+                            key={s.key}
                             type="button"
-                            disabled={!e.enabled}
+                            disabled={!s.enabled}
                             $isSelected={isSelected}
-                            onClick={() => handleSpecClick(e)}
+                            onClick={() => handleSpecClick(s)}
                             aria-pressed={isSelected}
                         >
                             <S.ItemHeader>
-                                <S.SpecName>{e.label}</S.SpecName>
+                                <S.SpecName>{s.label}</S.SpecName>
 
                                 <S.Status
-                                    $enabled={e.enabled}
+                                    $enabled={s.enabled}
                                     $isSelected={isSelected}
                                 >
-                                    {!e.enabled
+                                    {!s.enabled
                                         ? "준비 중"
                                         : isSelected
                                             ? "선택됨"
@@ -46,32 +48,32 @@ const SpecSection = ({ spec, setSpec }) => {
                                 <S.ResourceItem>
                                     <S.ResourceLabel>CPU</S.ResourceLabel>
                                     <S.ResourceValue>
-                                        {e.cpu} Core
+                                        {s.cpu} Core
                                     </S.ResourceValue>
                                 </S.ResourceItem>
 
                                 <S.ResourceItem>
                                     <S.ResourceLabel>메모리</S.ResourceLabel>
                                     <S.ResourceValue>
-                                        {e.memoryMib >= 1024
-                                            ? `${e.memoryMib / 1024} GiB`
-                                            : `${e.memoryMib} MiB`}
+                                        {s.memoryMib >= 1024
+                                            ? `${s.memoryMib / 1024} GiB`
+                                            : `${s.memoryMib} MiB`}
                                     </S.ResourceValue>
                                 </S.ResourceItem>
 
                                 <S.ResourceItem>
                                     <S.ResourceLabel>디스크</S.ResourceLabel>
                                     <S.ResourceValue>
-                                        {e.diskMib >= 1024
-                                            ? `${e.diskMib / 1024} GiB`
-                                            : `${e.diskMib} MiB`}
+                                        {s.diskMib >= 1024
+                                            ? `${s.diskMib / 1024} GiB`
+                                            : `${s.diskMib} MiB`}
                                     </S.ResourceValue>
                                 </S.ResourceItem>
 
                                 <S.ResourceItem>
                                     <S.ResourceLabel>PID 제한</S.ResourceLabel>
                                     <S.ResourceValue>
-                                        {e.pidsLimit}
+                                        {s.pidsLimit}
                                     </S.ResourceValue>
                                 </S.ResourceItem>
                             </S.ResourceArea>

@@ -29,7 +29,6 @@ const LabPracticeQuick = () => {
                         return (
                             <Chip key={idx}
                                 style={{backgroundColor: "var(--color-bg)"}}
-                                onClick={() => setKeyword(tool)}
                             >{tool}</Chip>
                         )
                     })

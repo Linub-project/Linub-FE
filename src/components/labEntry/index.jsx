@@ -1,16 +1,44 @@
+import * as L from "@/apis/lab";
 import CapacitySection from "@/components/labEntry/capacitySection";
 import EnvironmentSection from "@/components/labEntry/environmentSection";
 import HeaderSection from "@/components/labEntry/headerSection";
 import PrecautionSection from "@/components/labEntry/precautionSection";
 import SpecSection from "@/components/labEntry/specSection";
+import SubmitSection from "@/components/labEntry/submitSection";
 import SummarySection from "@/components/labEntry/summarySection";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as S from "./styles";
-import SubmitSection from "./submitSection";
 
 const LabEntry = () => {
-    const [env, setEnv] = useState("ubuntu-basic");
-    const [spec, setSpec] = useState("basic");
+    const [selectedEnv, setSelectedEnv] = useState(null);
+    const [selectedSpec, setSelectedSpec] = useState(null);
+    const [envs, setEnvs] = useState(null);
+    const [specs, setSpecs] = useState(null);
+
+    const fetchLabConfig = async () => {
+        try {
+            const response = await L.getLabConfig();
+            setEnvs(response.data.environments);
+            setSpecs(response.data.specs);
+            setSelectedEnv(
+                response.data.environments.find(
+                    e => e.key === response.data.defaultEnvironment
+                ) ?? null
+            );
+            setSelectedSpec(
+                response.data.specs.find(
+                    e => e.key === response.data.defaultSpec
+                ) ?? null
+            );
+            
+        } catch (error) {
+
+        }
+    }
+
+    useEffect(() => {
+        fetchLabConfig();
+    }, []);
 
     return (
         <S.Container>
@@ -19,20 +47,22 @@ const LabEntry = () => {
                 <CapacitySection />
                 <PrecautionSection />
                 <EnvironmentSection
-                    env={env}
-                    setEnv={setEnv}
+                    selectedEnv={selectedEnv}
+                    setSelectedEnv={setSelectedEnv}
+                    envs={envs}
                 />
                 <SpecSection
-                    spec={spec}
-                    setSpec={setSpec}
+                    selectedSpec={selectedSpec}
+                    setSelectedSpec={setSelectedSpec}
+                    specs={specs}
                 />
                 <SummarySection
-                    env={env}
-                    spec={spec}
+                    selectedEnv={selectedEnv}
+                    selectedSpec={selectedSpec}
                 />
                 <SubmitSection
-                    env={env}
-                    spec={spec}
+                    selectedEnv={selectedEnv}
+                    selectedSpec={selectedSpec}
                 />
             </S.SubContainer>
         </S.Container>

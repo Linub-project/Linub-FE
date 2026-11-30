@@ -1,13 +1,16 @@
 
-import { ENVIRONMENT } from "@/constants/environment";
 import * as S from "./styles";
 
-const EnvironmentSection = ({ env, setEnv }) => {
+const EnvironmentSection = ({ selectedEnv, setSelectedEnv, envs }) => {
 
     const handleEnvironmentClick = (item) => {
         if (!item.enabled) return;
-        setEnv(item.key);
+        setSelectedEnv(item);
     };
+
+    if(!envs) {
+        return;
+    }
 
     return (
         <S.Container>
@@ -16,8 +19,8 @@ const EnvironmentSection = ({ env, setEnv }) => {
             </p>
 
             <S.EnvironmentArea>
-                {ENVIRONMENT.map((e) => {
-                    const isSelected = env === e.key;
+                {envs.map((e) => {
+                    const isSelected = selectedEnv?.key === e.key;
 
                     return (
                         <S.EnvironmentItem

@@ -1,15 +1,38 @@
+import * as L from "@/apis/lab";
 import Hr from "@/components/common/layout/hr";
 import Progressbar from "@/components/common/progressbar";
-import { ENVIRONMENT } from "@/constants/environment";
-import { SPEC } from "@/constants/spec";
+import { useEffect, useState } from "react";
 import * as S from "./styles";
 
 const LabPracticeEnvironment = () => {
     // dummy
-    const ENV = ENVIRONMENT[0];
-    const SPE = SPEC[0];
+    const [env, setEnv] = useState(null);
+    const [spec, setSpec] = useState(null);
     const totalTime = 3600;
     const remainingTime = 2538;
+
+    const fetchLabConfig = async () => {
+        try {
+            const response = await L.getLabConfig();
+            setEnv(
+                response.data.environments.find(
+                    e => e.key === response.data.defaultEnvironment
+                ) ?? null
+            );
+            setSpec(
+                response.data.specs.find(
+                    e => e.key === response.data.defaultSpec
+                ) ?? null
+            );
+            
+        } catch (error) {
+
+        }
+    }
+
+    useEffect(() => {
+        fetchLabConfig();
+    }, []);
 
     const formatTime = (seconds) => {
         const min = Math.floor(seconds / 60);
@@ -25,7 +48,7 @@ const LabPracticeEnvironment = () => {
             <S.EnvironmentArea>
                 <S.Label>배포판</S.Label>
                 <S.EnvironmentName>
-                    {ENV.distribution} {ENV.version}
+                    {env?.distribution} {env?.version}
                 </S.EnvironmentName>
             </S.EnvironmentArea>
 
@@ -51,31 +74,31 @@ const LabPracticeEnvironment = () => {
             <S.ResourceArea>
                 <S.InformationRow>
                     <S.Label>CPU</S.Label>
-                    <S.Value>{SPE.cpu} vCPU</S.Value>
+                    <S.Value>{spec?.cpu} Core</S.Value>
                 </S.InformationRow>
 
                 <S.InformationRow>
                     <S.Label>메모리</S.Label>
                     <S.Value>
-                        {SPE.memoryMib >= 1024
-                            ? `${SPE.memoryMib / 1024} GiB`
-                            : `${SPE.memoryMib} MiB`}
+                        {spec?.memoryMib >= 1024
+                            ? `${spec?.memoryMib / 1024} GiB`
+                            : `${spec?.memoryMib} MiB`}
                     </S.Value>
                 </S.InformationRow>
 
                 <S.InformationRow>
                     <S.Label>디스크</S.Label>
-                    <S.Value>{SPE.diskMib} GB</S.Value>
+                    <S.Value>{spec?.diskMib} GB</S.Value>
                 </S.InformationRow>
 
                 <S.InformationRow>
                     <S.Label>PID 제한</S.Label>
-                    <S.Value>{SPE.pidsLimit}</S.Value>
+                    <S.Value>{spec?.pidsLimit}</S.Value>
                 </S.InformationRow>
 
                 <S.InformationRow>
                     <S.Label>기본 셸</S.Label>
-                    <S.Value>{ENV.shell}</S.Value>
+                    <S.Value>{env?.shell}</S.Value>
                 </S.InformationRow>
             </S.ResourceArea>
         </S.Container>

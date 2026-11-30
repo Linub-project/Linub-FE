@@ -28,7 +28,6 @@ const LabPracticeRecommend = () => {
                     latest.map((com, idx) => {
                         return (
                             <Chip key={idx}
-                                onClick={() => setKeyword(com)}
                             >{com}</Chip>
                         )
                     })

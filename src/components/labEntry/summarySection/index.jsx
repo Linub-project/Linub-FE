@@ -1,16 +1,10 @@
 import Hr from "@/components/common/layout/hr";
 import * as S from "./styles";
-import { ENVIRONMENT } from "@/constants/environment";
-import { SPEC } from "@/constants/spec";
 
 const SummarySection = ({
-    env,
-    spec
+    selectedEnv,
+    selectedSpec
 }) => {
-
-    const ENV = ENVIRONMENT.filter(e => e.key === env)[0];
-    const SPE = SPEC.filter(s => s.key === spec)[0];
-
     return (
         <S.Container>
             <S.ChecklistArea>
@@ -27,19 +21,19 @@ const SummarySection = ({
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>리눅스 배포판</S.LabelTitle>
-                        <S.LabelValue>{ENV.distribution}</S.LabelValue>
+                        <S.LabelValue>{selectedEnv?.distribution}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>배포판 버전</S.LabelTitle>
-                        <S.LabelValue>{ENV.version}</S.LabelValue>
+                        <S.LabelValue>{selectedEnv?.version}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>기본 셸</S.LabelTitle>
-                        <S.LabelValue>{ENV.shell}</S.LabelValue>
+                        <S.LabelValue>{selectedEnv?.shell}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>패키지 구성</S.LabelTitle>
-                        <S.LabelValue>{ENV.packageSet}</S.LabelValue>
+                        <S.LabelValue>{selectedEnv?.packageSet}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle
@@ -49,23 +43,23 @@ const SummarySection = ({
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>사양 등급</S.LabelTitle>
-                        <S.LabelValue>{SPE.label}</S.LabelValue>
+                        <S.LabelValue>{selectedSpec?.label}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>CPU</S.LabelTitle>
-                        <S.LabelValue>{SPE.cpu} Core</S.LabelValue>
+                        <S.LabelValue>{selectedSpec?.cpu} Core</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>메모리</S.LabelTitle>
-                        <S.LabelValue>{SPE.memoryMib >= 1024 ? `${SPE.memoryMib / 1024} GiB` : `${SPE.memoryMib} MiB`}</S.LabelValue>
+                        <S.LabelValue>{selectedSpec?.memoryMib >= 1024 ? `${selectedSpec?.memoryMib / 1024} GiB` : `${selectedSpec?.memoryMib} MiB`}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>디스크</S.LabelTitle>
-                        <S.LabelValue>{SPE.diskMib >= 1024 ? `${SPE.diskMib / 1024} GiB` : `${SPE.diskMib} MiB`}</S.LabelValue>
+                        <S.LabelValue>{selectedSpec?.diskMib >= 1024 ? `${selectedSpec?.diskMib / 1024} GiB` : `${selectedSpec?.diskMib} MiB`}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle>PID 제한</S.LabelTitle>
-                        <S.LabelValue>{SPE.pidsLimit}</S.LabelValue>
+                        <S.LabelValue>{selectedSpec?.pidsLimit}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
                         <S.LabelTitle
