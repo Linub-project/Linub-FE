@@ -41,7 +41,7 @@ const SubmitSection = ({
                     >{ENV.distribution} {ENV.version}</span>
                     <span
                         style={{color: "var(--color-primary)"}}
-                    >{SPE.cpu} Core · {SPE.memoryMib >= 1024 ? `${SPE.memoryMib / 1024} GiB` : `${SPE.memoryMib} MiB`} · 60분</span>
+                    >{SPE.cpu} Core · {SPE.memoryMib >= 1024 ? `${SPE.memoryMib / 1024} GiB` : `${SPE.memoryMib} MiB`}/{SPE.diskMib >= 1024 ? `${SPE.diskMib / 1024} GiB` : `${SPE.diskMib} MiB`} · 60분</span>
                 </div>
                 <Button
                     text={buttonText}

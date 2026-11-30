@@ -3,32 +3,36 @@ export const SPEC = [
         key: "basic",
         label: "Basic",
         cpu: 0.5,
-        memoryMib: 512,
+        memoryMib: 128,
         pidsLimit: 64,
+        diskMib: 1024,
         enabled: true
     },
     {
         key: "standard",
         label: "Standard",
-        cpu: 1.0,
-        memoryMib: 1024,
+        cpu: 0.5,
+        memoryMib: 128,
         pidsLimit: 128,
-        enabled: false
+        diskMib: 1024,
+        enabled: true
     },
     {
         key: "advanced",
         label: "Advanced",
-        cpu: 2.0,
-        memoryMib: 2048,
+        cpu: 0.5,
+        memoryMib: 256,
         pidsLimit: 256,
-        enabled: false
+        diskMib: 2048,
+        enabled: true
     },
     {
         key: "premium",
         label: "Premium",
-        cpu: 4.0,
-        memoryMib: 4096,
+        cpu: 1.0,
+        memoryMib: 512,
         pidsLimit: 512,
+        diskMib: 4096,
         enabled: false
     }
 ];

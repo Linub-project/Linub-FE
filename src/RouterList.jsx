@@ -17,6 +17,8 @@ import GuideContentPage from "@/pages/guide/content";
 import GuidePage from "@/pages/guide/intro";
 import HomePage from "@/pages/home";
 import ItemPage from "@/pages/item";
+import LabEntryPage from "@/pages/lab/entry";
+import LabPracticePage from "@/pages/lab/practice";
 import MyPage from "@/pages/my";
 import ProblemRequestPage from "@/pages/problem/request";
 import ProblemReviewPage from "@/pages/problem/review";
@@ -27,7 +29,6 @@ import SupportViewPage from "@/pages/support/view";
 import SupportWritePage from "@/pages/support/write";
 import WrongPage from "@/pages/wrong";
 import { createBrowserRouter, Navigate } from "react-router-dom";
-import LabEntryPage from "./pages/lab/entry";
 
 export const RouterList = () => [
   {
@@ -98,8 +99,8 @@ export const RouterList = () => [
         element: <LabEntryPage />
       },
       {
-        path: "/lab/practice/:id",
-        element: <LabEntryPage />
+        path: "/lab/practice",
+        element: <LabPracticePage />
       },
 
       {

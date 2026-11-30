@@ -60,6 +60,10 @@ const SummarySection = ({
                         <S.LabelValue>{SPE.memoryMib >= 1024 ? `${SPE.memoryMib / 1024} GiB` : `${SPE.memoryMib} MiB`}</S.LabelValue>
                     </S.ChecklistItem>
                     <S.ChecklistItem>
+                        <S.LabelTitle>디스크</S.LabelTitle>
+                        <S.LabelValue>{SPE.diskMib >= 1024 ? `${SPE.diskMib / 1024} GiB` : `${SPE.diskMib} MiB`}</S.LabelValue>
+                    </S.ChecklistItem>
+                    <S.ChecklistItem>
                         <S.LabelTitle>PID 제한</S.LabelTitle>
                         <S.LabelValue>{SPE.pidsLimit}</S.LabelValue>
                     </S.ChecklistItem>

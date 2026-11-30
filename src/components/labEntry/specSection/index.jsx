@@ -60,6 +60,15 @@ const SpecSection = ({ spec, setSpec }) => {
                                 </S.ResourceItem>
 
                                 <S.ResourceItem>
+                                    <S.ResourceLabel>디스크</S.ResourceLabel>
+                                    <S.ResourceValue>
+                                        {e.diskMib >= 1024
+                                            ? `${e.diskMib / 1024} GiB`
+                                            : `${e.diskMib} MiB`}
+                                    </S.ResourceValue>
+                                </S.ResourceItem>
+
+                                <S.ResourceItem>
                                     <S.ResourceLabel>PID 제한</S.ResourceLabel>
                                     <S.ResourceValue>
                                         {e.pidsLimit}
