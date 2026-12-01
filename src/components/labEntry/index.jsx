@@ -37,6 +37,10 @@ const LabEntry = () => {
     }
 
     useEffect(() => {
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }, []);
+
+    useEffect(() => {
         fetchLabConfig();
     }, []);
 
