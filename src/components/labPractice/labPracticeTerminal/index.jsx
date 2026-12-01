@@ -1,104 +1,84 @@
-
-import { ANSI } from "@/constants/ansi";
-import { FitAddon } from "@xterm/addon-fit";
-import { Terminal } from "@xterm/xterm";
-import "@xterm/xterm/css/xterm.css";
-import { useEffect, useRef } from "react";
+import terminal from "@/assets/icon/icon_terminal.svg";
+import Button from "@/components/common/button/default/index.jsx";
+import { TERMINAL_MESSAGE } from "@/components/labPractice/labPracticeTerminal/terminalMessages.js";
+import useTerminal from "@/hooks/useTerminal.js";
+import { CONNECTION_LABEL, CONNECTION_STATUS as STATUS } from "@/lab/status.js";
+import { forwardRef, useImperativeHandle } from "react";
 import * as S from "./styles";
 
-const LabPracticeTerminal = ({env, spec}) => {
-    const terminalRef = useRef(null);
+const LabPracticeTerminal = forwardRef(({ onStop }, ref) => {
+    const { terminalRef, connectionStatus, notice, reconnect, clear, insertCommand } = useTerminal();
 
-    useEffect(() => {
-        const terminal = new Terminal({
-            cursorBlink: true,
-            cursorStyle: "block",
-            fontSize: 14,
-            fontFamily: "Consolas, monospace",
-            fontWeight: "400",
-            fontWeightBold: "700",
-            letterSpacing: 0,
-            lineHeight: 1.2,
-            scrollback: 1000,
-            theme: {
-                background: "#0F172A",
-                foreground: "#E2E8F0",
-                cursor: "#FFFFFF",
-                cursorAccent: "#0F172A",
-                green: "#4ADE80",
-                white: "#FFFFFF"
-            }
-        });
-
-        const fitAddon = new FitAddon();
-
-        terminal.loadAddon(fitAddon);
-        terminal.open(terminalRef.current);
-        fitAddon.fit();
-
-        terminal.writeln(`${ANSI.BOLD}${ANSI.CYAN}Welcome to Linux Lab${ANSI.RESET}`);
-        terminal.writeln(`${ANSI.GRAY}Ubuntu 24.04 LTS${ANSI.RESET}`);
-        terminal.writeln("");
-        terminal.write(`${ANSI.GREEN}linub@ubuntu${ANSI.RESET}:~$ `);
-
-        const prompt = "\x1b[32mlinub@ubuntu\x1b[0m:~$ ";
-        let input = "";
-        terminal.write(prompt);
-        const inputListener = terminal.onData((data) => {
-            // Enter
-            if (data === "\r") {
-                terminal.write("\r\n");
-
-                if (input.trim()) {
-                    terminal.writeln("Command execution is not connected.");
-                }
-
-                input = "";
-                terminal.write(prompt);
-                return;
-            }
-
-            // Backspace
-            if (data === "\x7f") {
-                if (input.length === 0) return;
-
-                input = input.slice(0, -1);
-                terminal.write("\b \b");
-                return;
-            }
-
-            // 일반 문자 입력
-            if (!/[\x00-\x1F\x7F]/.test(data)) {
-                input += data;
-                terminal.write(data);
-            }
-        });
-
-        const resizeObserver = new ResizeObserver(() => {
-            fitAddon.fit();
-        });
-
-        resizeObserver.observe(terminalRef.current);
-
-        return () => {
-            resizeObserver.disconnect();
-            inputListener.dispose();
-            terminal.dispose();
-        };
-    }, []);
-
+    useImperativeHandle(ref, () => ({
+        insertCommand
+    }), [insertCommand]);
+    
     return (
         <S.Container>
             <S.Header>
-                <S.Title>터미널</S.Title>
-                <S.Status>미연결</S.Status>
+                <div
+                    style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "4px"
+                    }}
+                >
+                    <img src={terminal} width="16px" height="16px" style={{marginRight: ""}} />
+                    <S.Title>Linux Lab</S.Title>
+                </div>
+                <S.Actions>
+                    <S.Status
+                        $connected={connectionStatus === STATUS.CONNECTED}
+                    >{CONNECTION_LABEL[connectionStatus]}</S.Status>
+                    {(connectionStatus === STATUS.ERROR ||
+                        connectionStatus === STATUS.DISCONNECTED) && (
+                        <Button
+                            text="다시 연결"
+                            size="small"
+                            variant="primary"
+                            onClick={reconnect}
+                        />
+                    )}
+                    <Button
+                        text="실습 종료"
+                        size="small"
+                        variant="quinary"
+                        onClick={onStop}
+                    />
+                </S.Actions>
             </S.Header>
-
+            {notice && <S.Notice role="status">{notice}</S.Notice>}
+            {connectionStatus === STATUS.RECONNECTING && <S.Notice>{TERMINAL_MESSAGE.RECONNECT}</S.Notice>}
             <S.TerminalArea>
                 <S.TerminalView ref={terminalRef} />
             </S.TerminalArea>
+            <S.QuickArea>
+                <span
+                    className="typo-title-2"
+                    style={{
+                        color: "var(--neutral-600)",
+                        padding: "2px 6px",
+                        marginRight: "8px"
+                    }}
+                >빠른 실행</span>
+                <S.QuickChip
+                    className="typo-content-3"
+                    onClick={clear}
+                >clear</S.QuickChip>
+                <S.QuickChip
+                    className="typo-content-3"
+                    onClick={clear}
+                >ls</S.QuickChip>
+                <S.QuickChip
+                    className="typo-content-3"
+                    onClick={clear}
+                >history</S.QuickChip>
+                <S.QuickChip
+                    className="typo-content-3"
+                    onClick={clear}
+                >cd ~</S.QuickChip>
+            </S.QuickArea>
         </S.Container>
     );
-};
-
+});
 export default LabPracticeTerminal;
