@@ -11,9 +11,12 @@ import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import * as S from "./styles";
 import * as L from "@/apis/lab";
+import { useToast } from "@/contexts/toastContext";
+import { getErrorMessage } from "@/apis/error";
 
 const LabPracticePage = () => {
     const navigate = useNavigate();
+    const {showToast} = useToast();
     const { isAuthenticated, isAuthReady } = useAuth();
     const { session, busy, error, refresh } = useLabSession();
     const terminalControlRef = useRef(null);
@@ -72,11 +75,7 @@ const LabPracticePage = () => {
             await L.stopLabSession();
         } catch (error) {
             setStopRequested(false);
-
-            window.alert(
-                error.response?.data?.message ??
-                "실습 종료 요청에 실패했습니다."
-            );
+            showToast(getErrorMessage(error));
         }
 
         await refresh();
