@@ -60,23 +60,11 @@ const LabPracticeTerminal = forwardRef(({ onStop }, ref) => {
                         padding: "2px 6px",
                         marginRight: "8px"
                     }}
-                >빠른 실행</span>
+                >자주 쓰는 명령</span>
                 <S.QuickChip
                     className="typo-content-3"
                     onClick={clear}
                 >clear</S.QuickChip>
-                <S.QuickChip
-                    className="typo-content-3"
-                    onClick={clear}
-                >ls</S.QuickChip>
-                <S.QuickChip
-                    className="typo-content-3"
-                    onClick={clear}
-                >history</S.QuickChip>
-                <S.QuickChip
-                    className="typo-content-3"
-                    onClick={clear}
-                >cd ~</S.QuickChip>
             </S.QuickArea>
         </S.Container>
     );
