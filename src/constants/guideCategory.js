@@ -171,7 +171,7 @@ export const GUIDE_CATEGORY = [
                 description: "Linub를 이용하면서 궁금할 수 있는 내용을 확인해 보세요.",
                 relation: [
                     "SERVICE_GUIDE",
-                    "INTRODUCTION"
+                    "PRIVATE_SUPPORT"
                 ]
             },
             {
@@ -180,8 +180,16 @@ export const GUIDE_CATEGORY = [
                 description: "콘텐츠, PDF, 커뮤니티 이용 시 알아두어야 할 내용을 안내합니다.",
                 relation: [
                     "FAQ",
-                    "COMMUNITY",
-                    "PDF"
+                    "PRIVATE_SUPPORT"
+                ]
+            },
+            {
+                key: "PRIVATE_SUPPORT",
+                label: "문의하기",
+                description: "서비스 이용 중 발생한 불편 사항이나 오류를 제보하고, 궁금한 사항을 문의할 수 있습니다.",
+                relation: [
+                    "FAQ",
+                    "SERVICE_GUIDE"
                 ]
             }
         ]

@@ -15,6 +15,7 @@ import Service from "@/components/guideContent/service";
 import GuideSidebar from "@/components/guideContent/sidebar";
 import Statistic from "@/components/guideContent/statistic";
 import Study from "@/components/guideContent/study";
+import PrivateSupport from "@/components/guideContent/support";
 import Wrong from "@/components/guideContent/wrong";
 import { GUIDE_CATEGORY } from "@/constants/guideCategory";
 import { useEffect } from "react";
@@ -56,6 +57,7 @@ const Guide = () => {
             case "STATISTICS": return <Statistic />;
             case "FAQ": return <Faq />;
             case "SERVICE_GUIDE": return <Service />;
+            case "PRIVATE_SUPPORT": return <PrivateSupport />;
         }
     }
 

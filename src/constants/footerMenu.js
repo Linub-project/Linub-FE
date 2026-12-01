@@ -33,6 +33,11 @@ export const FOOTER_MENU = [
                 label: "커뮤니티",
                 path: "/community"
             },
+            {
+                key: "GUIDE",
+                label: "가이드",
+                path: "/guide"
+            },
         ]
     },
     {

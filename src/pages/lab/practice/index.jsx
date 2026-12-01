@@ -57,6 +57,10 @@ const LabPracticePage = () => {
         return () => clearTimeout(timeout);
     }, [running, deadline, refresh]);
 
+    useEffect(() => {
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }, []);
+
     if (!isAuthReady) return null;
     if (!isAuthenticated) return <Navigate to="/login" replace />;
 
