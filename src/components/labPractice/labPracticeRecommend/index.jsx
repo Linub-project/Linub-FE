@@ -1,38 +1,48 @@
 import { Chip } from "@/components/common/cardchip/CardChip";
+import { getRandomCommand } from "@/utils/commandUtil";
+import { useState } from "react";
 import * as S from "./styles";
 
-const LabPracticeRecommend = () => {
-    const latest = ["export", "cd ~/workspace", "ls -ali", "sudo docker",
-        "export", "cd ~/workspace", "ls -ali", "sudo docker",
-        "export", "cd ~/workspace", "ls -ali", "sudo docker",
-        "export", "cd ~/workspace", "ls -ali", "sudo docker",
-        "export", "cd ~/workspace", "ls -ali", "sudo docker"
-    ]
+const LabPracticeRecommend = ({ onCommandClick }) => {
+    const [randomCommand, setRandomCommand] = useState(
+        () => getRandomCommand(16)
+    );
+
+    const handleRefresh = () => {
+        setRandomCommand(getRandomCommand(16));
+    };
 
     return (
         <S.Container>
-            <p
-                className="typo-title-1"
-                style={{color: "var(--color-text-primary)", marginBottom: "12px"}}
-            >최근 사용</p>
-            <div
-                style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "8px",
-                    width: "100%",
-                    minWidth: "24px"
-                }}
-            >
-                {
-                    latest.map((com, idx) => {
-                        return (
-                            <Chip key={idx}
-                            >{com}</Chip>
-                        )
-                    })
-                }
-            </div>
+            <S.Header>
+                <p className="typo-title-1">
+                    추천 명령어
+                </p>
+
+                <S.RefreshButton
+                    type="button"
+                    onClick={handleRefresh}
+                >
+                    새로고침
+                </S.RefreshButton>
+            </S.Header>
+
+            <S.Description>
+                명령어를 클릭하면 터미널에 입력됩니다.
+            </S.Description>
+
+            <S.CommandArea>
+                {randomCommand.map((com, idx) => (
+                    <S.CommandButton
+                        key={`${com}-${idx}`}
+                        type="button"
+                        onClick={() => onCommandClick?.(com)}
+                        title={`${com} 입력`}
+                    >
+                        <Chip>{com}</Chip>
+                    </S.CommandButton>
+                ))}
+            </S.CommandArea>
         </S.Container>
     );
 }

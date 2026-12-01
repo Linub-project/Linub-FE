@@ -4,42 +4,78 @@ import Progressbar from "@/components/common/progressbar";
 import { useEffect, useState } from "react";
 import * as S from "./styles";
 
-const LabPracticeEnvironment = () => {
-    // dummy
-    const [env, setEnv] = useState(null);
-    const [spec, setSpec] = useState(null);
-    const totalTime = 3600;
-    const remainingTime = 2538;
+const formatTime = (seconds) => {
+    if (seconds == null) return "--:--";
+
+    const min = Math.floor(seconds / 60);
+    const sec = seconds % 60;
+
+    return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+};
+
+const formatSize = (mib) => {
+    if (mib == null) return "-";
+
+    return mib >= 1024
+        ? `${mib / 1024} GiB`
+        : `${mib} MiB`;
+};
+
+const LabPracticeEnvironment = ({ session }) => {
+    const [config, setConfig] = useState(null);
+    const [now, setNow] = useState(Date.now());
+
+    const env = config?.environments.find(
+        e => e.label === session?.environmentKey
+    );
+
+    const spec = config?.specs.find(
+        e => e.label === session?.specKey
+    );
+
+    const startedAt = Date.parse(session?.startedAt);
+    const expiresAt = Date.parse(session?.expiresAt);
+
+    const hasTimeInfo =
+        Number.isFinite(startedAt) &&
+        Number.isFinite(expiresAt) &&
+        expiresAt > startedAt;
+
+    const totalTime = hasTimeInfo
+        ? Math.ceil((expiresAt - startedAt) / 1000)
+        : null;
+
+    const remainingTime = hasTimeInfo
+        ? Math.min(
+            totalTime,
+            Math.max(0, Math.ceil((expiresAt - now) / 1000))
+        )
+        : null;
 
     const fetchLabConfig = async () => {
         try {
             const response = await L.getLabConfig();
-            setEnv(
-                response.data.environments.find(
-                    e => e.key === response.data.defaultEnvironment
-                ) ?? null
-            );
-            setSpec(
-                response.data.specs.find(
-                    e => e.key === response.data.defaultSpec
-                ) ?? null
-            );
-            
+            setConfig(response.data);
         } catch (error) {
-
+            console.error("실습 환경 조회 실패:", error);
         }
-    }
+    };
 
     useEffect(() => {
         fetchLabConfig();
     }, []);
 
-    const formatTime = (seconds) => {
-        const min = Math.floor(seconds / 60);
-        const sec = seconds % 60;
+    useEffect(() => {
+        if (!hasTimeInfo) return;
 
-        return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
-    };
+        setNow(Date.now());
+
+        const timer = setInterval(() => {
+            setNow(Date.now());
+        }, 1000);
+
+        return () => clearInterval(timer);
+    }, [hasTimeInfo, expiresAt]);
 
     return (
         <S.Container>
@@ -48,7 +84,9 @@ const LabPracticeEnvironment = () => {
             <S.EnvironmentArea>
                 <S.Label>배포판</S.Label>
                 <S.EnvironmentName>
-                    {env?.distribution} {env?.version}
+                    {env
+                        ? `${env.distribution} ${env.version}`
+                        : "-"}
                 </S.EnvironmentName>
             </S.EnvironmentArea>
 
@@ -61,48 +99,67 @@ const LabPracticeEnvironment = () => {
                         {formatTime(remainingTime)}
                     </S.TimeValue>
                 </S.InformationRow>
-                <Progressbar
-                    min={0}
-                    max={totalTime}
-                    value={remainingTime}
-                />
-                <S.TotalTime>/ {formatTime(totalTime)}</S.TotalTime>
+
+                {hasTimeInfo && (
+                    <Progressbar
+                        min={0}
+                        max={totalTime}
+                        value={remainingTime}
+                    />
+                )}
+
+                <S.TotalTime>
+                    / {formatTime(totalTime)}
+                </S.TotalTime>
             </S.TimeArea>
 
             <Hr />
 
             <S.ResourceArea>
                 <S.InformationRow>
+                    <S.Label>자원 사양</S.Label>
+                    <S.Value>
+                        {spec?.label ?? "-"}
+                    </S.Value>
+                </S.InformationRow>
+
+                <S.InformationRow>
                     <S.Label>CPU</S.Label>
-                    <S.Value>{spec?.cpu} Core</S.Value>
+                    <S.Value>
+                        {spec ? `${spec.cpu} Core` : "-"}
+                    </S.Value>
                 </S.InformationRow>
 
                 <S.InformationRow>
                     <S.Label>메모리</S.Label>
                     <S.Value>
-                        {spec?.memoryMib >= 1024
-                            ? `${spec?.memoryMib / 1024} GiB`
-                            : `${spec?.memoryMib} MiB`}
+                        {formatSize(spec?.memoryMib)}
                     </S.Value>
                 </S.InformationRow>
 
                 <S.InformationRow>
                     <S.Label>디스크</S.Label>
-                    <S.Value>{spec?.diskMib} GB</S.Value>
+                    <S.Value>
+                        {formatSize(spec?.diskMib)}
+                    </S.Value>
                 </S.InformationRow>
 
                 <S.InformationRow>
                     <S.Label>PID 제한</S.Label>
-                    <S.Value>{spec?.pidsLimit}</S.Value>
+                    <S.Value>
+                        {spec?.pidsLimit ?? "-"}
+                    </S.Value>
                 </S.InformationRow>
 
                 <S.InformationRow>
                     <S.Label>기본 셸</S.Label>
-                    <S.Value>{env?.shell}</S.Value>
+                    <S.Value>
+                        {env?.shell ?? "-"}
+                    </S.Value>
                 </S.InformationRow>
             </S.ResourceArea>
         </S.Container>
     );
-}
+};
 
 export default LabPracticeEnvironment;
