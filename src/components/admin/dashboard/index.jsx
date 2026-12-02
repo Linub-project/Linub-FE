@@ -1,22 +1,45 @@
+import * as A from "@/apis/admin";
+import { formatTime } from "@/utils/dateFormatter";
 import { useEffect, useState } from "react";
 import * as S from "./styles";
-import * as A from "@/apis/admin";
 
 const AdminDashboard = ({menu}) => {
     const [stat, setStat] = useState({});
+    const [lab, setLab] = useState({});
+    const [now, setNow] = useState(Date.now());
 
     const fetchDashboardStatistics = async () => {
         try {
-            const response = await A.getDashboardStatistics();
-            setStat(response.data);
+            const [statResponse, labResponse] = await Promise.all([
+                A.getDashboardStatistics(),
+                A.getLabStatistics()
+            ]);
+            setStat(statResponse.data);
+            setLab(labResponse.data);
         } catch (error) {
 
         }
     }
 
     useEffect(() => {
+        const interval = setInterval(() => {
+            setNow(Date.now());
+        }, 1000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    useEffect(() => {
         fetchDashboardStatistics();
     }, []);
+
+    const handleCopyToClipBoard = async (content) => {
+        try {
+            await navigator.clipboard.writeText(content);
+        } catch (error) {
+            alert("컨테이너 아이디 복사 실패");
+        }
+    }
 
     return (
         <S.Container>
@@ -207,6 +230,99 @@ const AdminDashboard = ({menu}) => {
                         </div>
                     </S.AttentionCard>
                 </S.CardArea>
+            </S.Section>
+            <S.Section>
+                <span
+                    className="typo-title-1"
+                    style={{color: "var(--color-text-default)"}}
+                >Lab 사용 현황</span>
+                <S.CardArea>
+                    <S.Card>
+                        <span
+                            className="typo-title-1"
+                            style={{color: "var(--color-text-default)"}}
+                        >최대 이용 수</span>
+                        <span
+                            className="typo-heading-2"
+                            style={{color: "var(--color-text-primary)"}}
+                        >{lab.max}</span>
+                    </S.Card>
+                    <S.Card>
+                        <span
+                            className="typo-title-1"
+                            style={{color: "var(--color-text-default)"}}
+                        >현재 이용 중</span>
+                        <span
+                            className="typo-heading-2"
+                            style={{color: "var(--color-warning)"}}
+                        >{lab.current}</span>
+                    </S.Card>
+                    <S.Card>
+                        <span
+                            className="typo-title-1"
+                            style={{color: "var(--color-text-default)"}}
+                        >이용 가능 수</span>
+                        <div
+                            style={{
+                                display: "flex",
+                                alignItems: "flex-end",
+                                gap: "2px"
+                            }}
+                        >
+                            <span
+                                className="typo-heading-2"
+                                style={{color: "var(--color-primary)"}}
+                            >{lab.available}</span>
+                        </div>
+                    </S.Card>
+                </S.CardArea>
+                {
+                    lab.labSessionResponses && (
+                        <div
+                            style={{
+                                backgroundColor: "var(--white)",
+                                width: "100%",
+                                border: "1px solid var(--color-border)",
+                                borderRadius: "6px",
+                                overflow: "hidden"
+                            }}
+                        >
+                            <table
+                                style={{
+                                    borderCollapse: "collapse",
+                                    width: "100%"
+                                }}
+                            >
+                                <tbody>
+                                    <tr>
+                                        <th>컨테이너</th>
+                                        <th>실습 환경</th>
+                                        <th>실습 사양</th>
+                                        <th>남은 시간</th>
+                                    </tr>
+                                    {
+                                        lab.labSessionResponses.map((item) => {
+                                            const expiresAt = new Date(item.expiresAt).getTime();
+                                            const remain = Number.isFinite(expiresAt)
+                                                ? Math.max(0, Math.ceil((expiresAt - now) / 1000))
+                                                : null;
+                                            return (
+                                                <tr key={item.id} className="typo-content-1">
+                                                    <td onClick={() => handleCopyToClipBoard(item.containerId)}>{item.containerId}</td>
+                                                    <td>{item.environmentKey}</td>
+                                                    <td>{item.specKey}</td>
+                                                    <td>
+                                                        {remain !== null ? formatTime(remain) : "-"}
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    )
+                }
             </S.Section>
         </S.Container>
     );
