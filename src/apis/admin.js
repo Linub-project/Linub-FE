@@ -1,4 +1,4 @@
-import { api, publicApi } from "@/apis/instance";
+import { api } from "@/apis/instance";
 
 export const getAllDictionary = () => {
     return api.get("/api/v1/admin/dictionaries/all");
@@ -26,6 +26,10 @@ export const refreshStatistics = () => {
 
 export const getDashboardStatistics = () => {
     return api.get("/api/v1/admin/statistics/all");
+}
+
+export const getLabStatistics = () => {
+    return api.get("/api/v1/admin/labs/sessions");
 }
 
 export const createDictionaryComparison = (form) => {

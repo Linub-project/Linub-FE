@@ -45,3 +45,10 @@ export const AttentionCard = styled.div`
     border: 1px solid var(--color-warning);
     gap: 20px;
 `
+
+export const LabSessionList = styled.div`
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    
+`
