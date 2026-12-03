@@ -4,9 +4,8 @@ export const Container = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-
+    flex-wrap: wrap;
     gap: 6px;
-
     width: 100%;
 `;
 
