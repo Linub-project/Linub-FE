@@ -62,6 +62,10 @@ const Statistic = () => {
                                     <S.Category>응시 가능한 모의고사</S.Category>
                                     <S.Value>{stat.exam.value}</S.Value>
                                 </tr>
+                                <tr style={{cursor: "default"}}>
+                                    <S.Category>실습 가능한 환경</S.Category>
+                                    <S.Value>{stat.lab.value}</S.Value>
+                                </tr>
                             </tbody>
                         </table>
                     </S.TableArea>)

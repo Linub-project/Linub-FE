@@ -27,13 +27,13 @@ export const Table = styled.table`
 `;
 
 export const Time = styled.td`
-    width: 8%;
+    width: 10%;
     color: var(--neutral-500);
     text-align: right;
 `
 
 export const Keyword = styled.td`
-    width: 22%;
+    width: 20%;
     color: var(--color-primary);
     text-align: left;
     white-space: preserve;
