@@ -65,3 +65,14 @@ export const getProblemDetail = (id) => {
 export const updateProblem = (id, form) => {
     return api.put(`/api/v1/admin/problems/${id}`, form);
 }
+
+export const getAllUsers = (condition, pageable) => {
+    return api.get("/api/v1/admin/users/all", {
+        params: {
+            ...condition,
+            page: pageable.page,
+            size: pageable.size,
+            sort: `${pageable.sort},${pageable.direction}`
+        }
+    });
+}
