@@ -75,10 +75,6 @@ export const ContentArea = styled.section`
         text-underline-offset: 3px;
         overflow-wrap: anywhere;
         transition: var(--transition-default);
-
-        &:hover {
-            opacity: 0.75;
-        }
     }
 
     :not(pre) > code {
