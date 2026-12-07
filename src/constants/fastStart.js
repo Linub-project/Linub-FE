@@ -17,14 +17,14 @@ export const FastStartMenu = [
         icon: "📝",
         title: "모의시험",
         description: "리눅스마스터 모의 시험",
-        color: "neutral",
+        color: "danger",
         path: "/exam/entry?mode=mock"
     },
     {
         icon: "⌨️",
         title: "Linux Lab 실행",
         description: "브라우저 터미널 실습",
-        color: "neutral",
+        color: "warning",
         path: "/lab"
     },
 ]

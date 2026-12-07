@@ -10,8 +10,10 @@ const navigate = useNavigate();
             return {"text": "--color-primary", "border": "--color-primary"};
         } else if(color === "secondary") {
             return {"text": "--color-secondary", "border": "--color-secondary"};
-        } else {
-            return {"text": "--color-text-default", "border": "--neutral-300"};
+        } else if(color === "danger") {
+            return {"text": "--color-danger", "border": "--color-danger"};
+        } else if(color === "warning") {
+            return {"text": "--color-warning", "border": "--color-warning"};
         }
     }
 
