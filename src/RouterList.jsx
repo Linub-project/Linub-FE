@@ -27,6 +27,7 @@ import StaticPage from "@/pages/static";
 import SupportIntroPage from "@/pages/support/intro";
 import SupportViewPage from "@/pages/support/view";
 import SupportWritePage from "@/pages/support/write";
+import TotalPage from "@/pages/total";
 import WrongPage from "@/pages/wrong";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
@@ -150,6 +151,11 @@ export const RouterList = () => [
       {
         path: "/guide/:category",
         element: <GuideContentPage />
+      },
+
+      {
+        path: "/total/:category?",
+        element: <TotalPage />
       },
 
       {

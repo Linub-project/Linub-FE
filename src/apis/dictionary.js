@@ -48,3 +48,11 @@ export const getDictionaryComparison = (leftId, rightId) => {
         }
     });
 }
+
+export const getDictionaryGraph = (dictionaryType) => {
+    return publicApi.get("/api/v1/dictionaries/total", {
+        params: {
+            dictionaryType
+        }
+    });
+}

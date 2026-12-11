@@ -1,18 +1,18 @@
+import { getErrorMessage } from "@/apis/error";
+import * as L from "@/apis/lab";
 import LabPracticeEnvironment from "@/components/labPractice/labPracticeEnvironment";
 import LabPracticeRecommend from "@/components/labPractice/labPracticeRecommend";
 import LabPracticeStatus from "@/components/labPractice/labPracticeStatus";
 import LabPracticeTerminal from "@/components/labPractice/labPracticeTerminal";
 import LabPracticeTip from "@/components/labPractice/labPracticeTip";
 import { useAuth } from "@/contexts/authContext";
+import { useToast } from "@/contexts/toastContext";
 import useLabSession from "@/hooks/useLabSession";
 import { LAB_ROUTES } from "@/lab/config";
 import { SESSION_STATUS as STATUS } from "@/lab/status";
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import * as S from "./styles";
-import * as L from "@/apis/lab";
-import { useToast } from "@/contexts/toastContext";
-import { getErrorMessage } from "@/apis/error";
 
 const LabPracticePage = () => {
     const navigate = useNavigate();
