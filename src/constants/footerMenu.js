@@ -4,19 +4,24 @@ export const FOOTER_MENU = [
         label: "서비스",
         menu: [
             {
+                key: "DICTIONARY",
+                label: "전체 사전",
+                path: "/total"
+            },
+            {
                 key: "CONCEPT",
                 label: "전체 개념",
-                path: ""
+                path: "/total/concept"
             },
             {
                 key: "COMMAND",
                 label: "전체 명령어",
-                path: ""
+                path: "/total/command"
             },
             {
                 key: "FILE",
                 label: "전체 파일",
-                path: ""
+                path: "/total/file"
             },
             {
                 key: "EXAM",
