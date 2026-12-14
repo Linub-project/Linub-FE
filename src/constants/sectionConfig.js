@@ -1,5 +1,6 @@
 import ArgumentSection from "@/components/item/command/argumentSection";
 import OptionSection from "@/components/item/command/optionSection";
+import HotkeySection from "@/components/item/command/hotkeySection";
 import SubcommandSection from "@/components/item/command/subcommandSection";
 import SyntaxSection from "@/components/item/command/syntaxSection";
 import ContentSection from "@/components/item/common/contentSection";
@@ -97,6 +98,12 @@ export const SECTION_CONFIG = {
             label: "옵션",
             component: OptionSection,
             isVisible: item => item.data?.options?.length > 0
+        },
+        {
+            id: "hotkeys",
+            label: "단축키",
+            component: HotkeySection,
+            isVisible: item => item.data?.hotkeys?.length > 0
         },
         {
             id: "examples",
