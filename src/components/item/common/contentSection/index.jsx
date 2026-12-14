@@ -1,5 +1,8 @@
-import * as S from "./styles";
 import Hr from "@/components/common/layout/hr";
+import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
+import remarkGfm from "remark-gfm";
+import * as S from "./styles";
 
 const ContentSection = ({ id, item }) => {
     return (
@@ -9,10 +12,9 @@ const ContentSection = ({ id, item }) => {
                 style={{marginBottom: "6px"}}
             >개요</p>
             <Hr marginBottom="12px" />
-            <p
-                className="typo-content-1"
-                style={{color: "var(--color-text-primary)"}}
-            >{item.content}</p>
+            <S.ContentArea className="typo-content-1">
+                <ReactMarkdown remarkPlugins={[remarkBreaks, remarkGfm]}>{item.content}</ReactMarkdown>
+            </S.ContentArea>
         </S.Container>
     );
 }

@@ -1,4 +1,5 @@
 import Button from "@/components/common/button/default";
+import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import * as S from "./styles";
 
@@ -6,6 +7,10 @@ const WrongComponent = () => {
     const locate = useLocation();
     const decodedPathname = decodeURIComponent(locate.pathname);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }, []);
 
     return (
         <S.Container>
@@ -23,15 +28,9 @@ const WrongComponent = () => {
                     <span
                         className="typo-content-1 terminal"
                         style={{
-                            color: "var(--color-primary)"
-                        }}
-                    >$ </span>
-                    <span
-                        className="typo-content-1 terminal"
-                        style={{
                             color: "var(--white)"
                         }}
-                    >find / --name </span>
+                    >$ find / --name </span>
                     <span
                         className="typo-content-1 terminal"
                         style={{

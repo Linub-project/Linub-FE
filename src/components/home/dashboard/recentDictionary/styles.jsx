@@ -9,26 +9,44 @@ export const Container = styled.div`
     gap: 12px;
 `
 
+export const Table = styled.table`
+    width: 100%;
+    border-collapse: collapse;
+
+    @media (max-width: ${breakpoint.small}) {
+        td:nth-child(4) {
+            display: none;
+        }
+    }
+
+    @media (max-width: ${breakpoint.xsmall}) {
+        td:nth-child(3) {
+            display: none;
+        }
+    }
+`;
+
 export const Time = styled.td`
+    width: 10%;
     color: var(--neutral-500);
     text-align: right;
 `
 
 export const Keyword = styled.td`
+    width: 20%;
     color: var(--color-primary);
-    text-align: center;
+    text-align: left;
+    white-space: preserve;
 `
 
 export const Tag = styled.td`
+    width: 15%;
     color: var(--color-text-default);
-    text-align: center;
 `
 
 export const Description = styled.td`
+    width: 55%;
     font-size: 14px;
     color: var(--color-text-default);
-
-    @media (max-width: ${breakpoint.medium}) {
-        display: none;
-    }
+    text-align: left;
 `

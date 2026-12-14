@@ -1,10 +1,34 @@
-import { DUMMY_RECENT_DICTIONARY } from "@/constants/dummy";
+import * as D from "@/apis/dictionary";
+import { SkeletonBox } from "@/components/common/skeleton/style";
+import NavigateText from "@/components/common/text/navigate";
+import { DATE_FORMAT, formatDate } from "@/utils/dateFormatter";
 import { getLegendStyle } from "@/utils/legendStyler";
-import * as S from "./styles";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import * as S from "./styles";
 
 const RecentDictionary = () => {
     const navigate = useNavigate();
+    const [dictionaries, setDictionaries] = useState([]);
+    
+    const fetchRecentDictionaries = async () => {
+        try {
+            const size = 5;
+            const sort = "updatedAt"
+            const response = await D.getHomeDictionaries(size, sort);
+            setDictionaries(response.data);
+        } catch (error) {
+
+        }
+    }
+
+    useEffect(() => {
+        fetchRecentDictionaries();
+    }, []);
+
+    if(dictionaries.length === 0) {
+        return <SkeletonBox $h="360px" />;
+    }
 
     return (
         <S.Container>
@@ -23,23 +47,18 @@ const RecentDictionary = () => {
                     overflow: "hidden"
                 }}
             >
-                <table>
-                    <colgroup>
-                        <col style={{ width: "20%" }} />
-                        <col style={{ width: "20%" }} />
-                        <col style={{ width: "50%" }} />
-                        <col style={{ width: "10%" }} />
-                    </colgroup>
+                <S.Table>
                     <tbody>
                         {
-                            DUMMY_RECENT_DICTIONARY.map((item) => {
-                                const legendStyle = getLegendStyle(item.tag);
-
+                            dictionaries.content?.map((item) => {
+                                const legendStyle = getLegendStyle(item.type);
                                 return (
-                                    <tr key={item.id}>
+                                    <tr key={item.id}
+                                        onClick={() => navigate(`/dictionary/item/${item.id}`)}
+                                    >
                                         <S.Keyword
-                                            className="typo-title-1 terminal"
-                                        >{item.keyword}</S.Keyword>
+                                            className="typo-title-2 terminal"
+                                        >{item.topic}</S.Keyword>
                                         <S.Tag
                                             className="typo-content-3"
                                         >
@@ -52,28 +71,24 @@ const RecentDictionary = () => {
                                                     margin: "0 auto"
                                                 }}
                                             >
-                                                {item.tag}
+                                                {item.type}
                                             </div>
                                         </S.Tag>
-                                        <S.Description>{item.description}</S.Description>
+                                        <S.Description>{item.summary}</S.Description>
                                         <S.Time
                                             className="typo-content-3"
-                                        >{item.time}</S.Time>
+                                        >{formatDate(item.updatedAt, DATE_FORMAT.SMART_RELATIVE)}</S.Time>
                                     </tr>
                                 );
                             })
                         }
                     </tbody>
-                </table>
+                </S.Table>
             </div>
-            <span
-                className="typo-content-3"
-                style={{
-                    color: "var(--color-primary)",
-                    cursor: "pointer"
-                }}
-                onClick={() => navigate("/dictionary")}
-            >전체 사전 보기 →</span>
+            <NavigateText
+                text="전체 사전 보기"
+                path="/dictionary"
+            />
         </S.Container>
     );
 }

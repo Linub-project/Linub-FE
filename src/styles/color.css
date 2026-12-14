@@ -33,12 +33,14 @@
   --neutral-400: #8990A8;
   --neutral-300: #A3ABC4;
   --neutral-200: #BEC6E0;
+  --neutral-150: #eaedf7;
   --neutral-100: #E2E8F0;
   --neutral-50: #F8FAFC;
 
   /* Red */
   --red-600: #C73D59;
   --red-500: #E24666;
+  --red-300: #ffcece;
   --red-100: #FFEBEB;
 
   /* Yellow */
@@ -52,18 +54,21 @@
   --color-primary-hover: var(--primary-600);
   --color-primary-pressed: var(--primary-700);
   --color-primary-disabled: var(--primary-150);
+  --color-primary-border: var(--primary-300);
   --color-secondary: var(--secondary-500);
   --color-secondary-bg: var(--secondary-100);
 
   /* Semantic - Text */
   --color-text-primary: var(--neutral-800);
   --color-text-default: var(--neutral-500);
+  --color-text-label: var(--neutral-300);
   --color-text-disabled: var(--neutral-100);
 
   /* Semantic - Background */
   --color-bg: var(--white);
   --color-bg-subtle: var(--neutral-50);
   --color-bg-hover: #F9F9F9;
+  --color-bg-modal: rgba(0, 0, 0, 0.3);
 
   /* Semantic - Border */
   --color-border: var(--neutral-100);
@@ -73,11 +78,12 @@
   --color-warning-bg: var(--yellow-100);
   --color-warning-text: var(--yellow-900);
   --color-red-disabled: var(--red-100);
-
+  
   /* Semantic - Danger */
   --color-danger: var(--red-500);
   --color-danger-bg: var(--red-100);
   --color-danger-hover: var(--red-600);
+  --color-danger-border: var(--red-300);
   --color-danger-disabled: var(--red-100);
 
   /* Semantic - Terminal */

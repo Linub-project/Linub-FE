@@ -1,5 +1,6 @@
-import * as S from "./styles";
 import Hr from "@/components/common/layout/hr";
+import Tooltip from "@/components/common/tooltip";
+import * as S from "./styles";
 
 const ContentSection = ({ id, item }) => {
     return (
@@ -9,6 +10,10 @@ const ContentSection = ({ id, item }) => {
                 style={{marginBottom: "6px"}}
             >인자</p>
             <Hr marginBottom="12px" />
+            <p
+                className="typo-content-3"
+                style={{color: "var(--color-text-default)", marginBottom: "6px"}}
+            >특정 옵션이나 서브커맨드에 종속되지 않은 인자 목록입니다.</p>
 
             <div
                 style={{
@@ -31,11 +36,12 @@ const ContentSection = ({ id, item }) => {
                     </colgroup>
                     <tbody>
                         {
-                            item.arguments.map((a) => {
+                            item?.data.arguments.map((a) => {
                                 return (
                                     <tr key={a.id}>
                                         <td
                                             style={{
+                                                textAlign: "left",
                                                 display: "flex",
                                                 flexDirection: "column",
                                                 width: "100%",
@@ -43,21 +49,51 @@ const ContentSection = ({ id, item }) => {
                                             }}
                                         >
                                             <div
-                                                className="typo-title-2"
                                                 style={{
-                                                    color: "var(--color-primary)",
-                                                    backgroundColor: "var(--color-bg-subtle)",
-                                                    padding: "2px 4px",
-                                                    border: "1px solid var(--color-border)",
-                                                    whiteSpace: "normal",
-                                                    wordBreak: "break-all",
-                                                    width: "fit-content"
+                                                    display: "flex",
+                                                    gap: "4px",
+                                                    alignItems: "center"
+                                                }}
+                                            >
+                                                <div
+                                                    className="typo-title-2"
+                                                    style={{
+                                                        color: "var(--color-primary)",
+                                                        backgroundColor: "var(--color-bg-subtle)",
+                                                        padding: "2px 4px",
+                                                        border: "1px solid var(--color-border)",
+                                                        whiteSpace: "normal",
+                                                        wordBreak: "break-all",
+                                                        width: "fit-content"
                                                 }}>{a.name}</div>
+                                                <div
+                                                    className="typo-title-2"
+                                                    style={{
+                                                        padding: "2px 6px",
+                                                        color: "var(--color-text-default)",
+                                                        border: "1px solid var(--color-border)"
+                                                    }}
+                                                >{a.valueType}</div>
+                                            </div>
                                             <div
                                                 className="typo-content-1"
-                                                style={{color: "var(--color-text-default)"}}
+                                                style={{color: "var(--color-text-default)", whiteSpace: "normal"}}
                                             >{a.description}</div>
-                                            {a.valueType === "REFERENCE" && a.referenceGroup?.values?.length > 0 && (
+                                            {
+                                                a.constraints &&
+                                                <div
+                                                    className="typo-content-3"
+                                                    style={{
+                                                        color: "var(--color-warning-text)", 
+                                                        whiteSpace: "normal", 
+                                                        backgroundColor: "var(--color-warning-bg)",
+                                                        width: "fit-content",
+                                                        padding: "2px 6px"
+                                                    }}
+                                                >{a.constraints}</div>
+                                            }
+                                            
+                                            {a.reference && (
                                                 <div
                                                     className="typo-content-3"
                                                     style={{
@@ -83,18 +119,32 @@ const ContentSection = ({ id, item }) => {
                                                             width: "100%",
                                                         }}
                                                     >
-                                                        {a.referenceGroup.values.map((v) => (
-                                                            <span
-                                                                key={v}
+                                                        {a.reference && (
+                                                            <div
+                                                                className="typo-content-3"
                                                                 style={{
-                                                                    padding: "2px 4px",
-                                                                    border: "1px solid var(--color-border)",
-                                                                    color: "var(--color-text-default)",
+                                                                    display: "flex",
+                                                                    gap: "4px",
+                                                                    flexWrap: "wrap",
+                                                                    marginTop: "12px"
                                                                 }}
                                                             >
-                                                                {v}
-                                                            </span>
-                                                        ))}
+                                                                {a.reference.values?.map((v) => (
+                                                                    <Tooltip text={v.description} key={v.id}>
+                                                                        <div
+                                                                            style={{
+                                                                                backgroundColor: "var(--color-bg-subtle)",
+                                                                                padding: "2px 6px",
+                                                                                border: "1px solid var(--color-border)",
+                                                                                color: "var(--color-warning)"
+                                                                            }}
+                                                                        >
+                                                                            {v.value}
+                                                                        </div>
+                                                                    </Tooltip>
+                                                                ))}
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 </div>
                                             )}

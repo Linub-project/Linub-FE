@@ -15,7 +15,7 @@ export const StyledButton = styled.button`
     $size === "large" &&
     css`
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 500;
       padding: 8px 20px;
     `}
 
@@ -72,10 +72,63 @@ export const StyledButton = styled.button`
       }
     `}
 
+  ${({ $variant }) =>
+    $variant === "quaternary" &&
+    css`
+      background-color: var(--secondary-900);
+      color: var(--white);
 
-  &:disabled {
-    cursor: not-allowed;
-  }
+      &:hover {
+        background-color: var(--neutral-900);
+      }
+    `}
+
+  ${({ $variant }) =>
+    $variant === "quinary" &&
+    css`
+      background-color: var(--color-danger);
+      color: var(--white);
+
+      &:hover {
+        background-color: var(--color-danger-hover);
+      }
+    `}
+
+  ${({ $variant }) =>
+    $variant === "senary" &&
+    css`
+      background-color: var(--color-bg-subtle);
+      color: var(--color-text-default);
+      padding: 0;
+
+      &:hover {
+        background-color: var(--color-bg-hover);
+      }
+    `}
+
+  ${({ $variant }) =>
+    $variant === "septenary" &&
+    css`
+      color: var(--primary-300);
+      border: 1px solid var(--color-primary-border);
+      background-color: var(--neutral-900);
+
+      &:hover {
+        background-color: var(--neutral-800);
+      }
+    `}
+
+  ${({ $variant }) =>
+    $variant === "octonary" &&
+    css`
+      color: var(--color-primary);
+      border: 1px solid var(--color-primary);
+      background-color: var(--color-bg);
+
+      &:hover {
+        background-color: var(--color-bg-hover);
+      }
+    `}
 `;
 
 const spin = keyframes`
