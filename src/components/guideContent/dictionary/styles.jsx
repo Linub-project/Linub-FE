@@ -29,6 +29,29 @@ export const TypeItem = styled.div`
     border-radius: 6px;
 `
 
+export const CompareArea = styled.div`
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+
+    @media (max-width: ${breakpoint.xsmall}) {
+        grid-template-columns: 1fr;
+    }
+`
+
+export const CompareItem = styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: var(--white);
+    line-height: 1.6;
+`
+
 export const StartArea = styled.div`
     display: grid;
     grid-template-columns: 1fr;

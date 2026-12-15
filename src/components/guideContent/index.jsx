@@ -34,6 +34,12 @@ const Guide = () => {
     const allGuides = GUIDE_CATEGORY.flatMap(
         category => category.subCategory
     );
+    const currentIndex = allGuides.findIndex(
+        item => item.key === category
+    );
+
+    const prevGuide = allGuides[currentIndex - 1];
+    const nextGuide = allGuides[currentIndex + 1];
     const relatedGuides = (categoryInfo?.relation ?? [])
         .map(key => allGuides.find(item => item.key === key))
         .filter(Boolean);
@@ -146,6 +152,43 @@ const Guide = () => {
                             </div>
                         </>
                     }
+                    <Hr />
+                    <S.NavigationArea>
+                        {prevGuide ? (
+                            <S.NavigationItem
+                                type="button"
+                                onClick={() => navigate(`/guide/${prevGuide.key}`)}
+                            >
+                                <S.NavigationArrow>←</S.NavigationArrow>
+                                <S.NavigationText>
+                                    <S.NavigationLabel className="typo-content-3">
+                                        이전 가이드
+                                    </S.NavigationLabel>
+                                    <S.NavigationTitle className="typo-title-1">
+                                        {prevGuide.label}
+                                    </S.NavigationTitle>
+                                </S.NavigationText>
+                            </S.NavigationItem>
+                        ) : <div />}
+
+                        {nextGuide ? (
+                            <S.NavigationItem
+                                type="button"
+                                $next
+                                onClick={() => navigate(`/guide/${nextGuide.key}`)}
+                            >
+                                <S.NavigationText $next>
+                                    <S.NavigationLabel className="typo-content-3">
+                                        다음 가이드
+                                    </S.NavigationLabel>
+                                    <S.NavigationTitle className="typo-title-1">
+                                        {nextGuide.label}
+                                    </S.NavigationTitle>
+                                </S.NavigationText>
+                                <S.NavigationArrow>→</S.NavigationArrow>
+                            </S.NavigationItem>
+                        ) : <div />}
+                    </S.NavigationArea>
                 </S.ContentArea>
             </S.SubContainer>
         </S.Container>

@@ -10,6 +10,7 @@ import { TextArea } from "@/components/common/input/textarea/styles";
 const AddComparison = () => {
     const navigate = useNavigate();
     const [dictionaries, setDictionaries] = useState([]);
+    const [comparisons, setComparisons] = useState([]);
     const [buttonText, setButtonText] = useState("등록");
     const [isSend, setIsSend] = useState(false);
     const [leftId, setLeftId] = useState(0);
@@ -40,11 +41,24 @@ const AddComparison = () => {
         }
     }
 
+    const fetchAllComparisons = async () => {
+        try {
+            const response = await A.getAllDictionaryComparison();
+            setComparisons(response.data);
+        } catch (error) {
+
+        }
+    }
+
     useEffect(() => {
         fetchAllDictionary();
+        fetchAllComparisons();
     }, []);
 
     const handleSubmit = async () => {
+        if(isSend) {
+            return;
+        }
         setIsSend(true);
         try {
             const request = {
@@ -58,6 +72,7 @@ const AddComparison = () => {
             setLeftId(0);
             setRightId(0);
             setContent("");
+            fetchAllComparisons();
         } catch (error) {
 
         } finally {
@@ -154,6 +169,27 @@ const AddComparison = () => {
                     }
                 </div>
             </div>
+            <div>
+                <p
+                    className="typo-title-1"
+                    style={{color: "var(--color-text-default)", marginBottom: "8px"}}
+                >비교 목록</p>
+                <div
+                    style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: "4px"
+                    }}
+                >
+                    {
+                        comparisons.map((item) => (
+                            <TopicChip key={item.id} $color="var(--color-text-default)"
+                                onClick={() => handleDictionaryButtonClick(item)}
+                            >{item.first.topic} vs {item.second.topic}</TopicChip>
+                        ))
+                    }
+                </div>
+            </div>
             <div style={{width: "100%"}}>
                 <p
                     className="typo-title-1"
@@ -163,6 +199,7 @@ const AddComparison = () => {
                     placeholder="공통점/차이점 등에 대한 내용 작성"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
+                    $h="120px"
                 />
             </div>
             <Button
@@ -170,6 +207,7 @@ const AddComparison = () => {
                 text={buttonText}
                 width="100%"
                 loading={isSend}
+                disabled={!leftId || !rightId || !content}
             />
         </S.Container>
     );

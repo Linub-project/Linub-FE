@@ -43,6 +43,25 @@ const RECOMMEND = [
     },
 ];
 
+const COMPARE = [
+    {
+        title: "자유로운 비교 대상 선택",
+        description: "개념, 명령어, 파일 사전의 종류에 관계없이 두 사전을 선택하여 비교할 수 있습니다."
+    },
+    {
+        title: "다양한 비교 진입 경로",
+        description: "사전 목록, 검색 결과, 사전 상세 페이지 등에서 비교할 대상을 선택할 수 있습니다."
+    },
+    {
+        title: "나란히 보는 사전 콘텐츠",
+        description: "두 사전의 상세 콘텐츠를 하나의 화면에서 확인하며 각각의 특징과 사용 방법을 비교할 수 있습니다."
+    },
+    {
+        title: "상세 비교 설명",
+        description: "비교 설명이 등록된 사전 조합의 경우, 비교 화면 하단에서 두 사전의 공통점과 차이점 등에 대한 추가 설명을 확인할 수 있습니다."
+    }
+];
+
 const Dictionary = () => {
     const navigate = useNavigate();
     return (
@@ -70,6 +89,33 @@ const Dictionary = () => {
                         ))
                     }
                 </S.TypeArea>
+            </PS.Section>
+            <PS.Section>
+                <PS.TitleText>사전 비교</PS.TitleText>
+                <PS.ContentText>
+                    서로 비슷하거나 연관된 사전을 하나의 화면에서 비교해 보세요.
+                    각 사전의 특징과 차이점을 파악하고 개념에 대한 이해를 높일 수 있습니다.
+                </PS.ContentText>
+                <S.CompareArea>
+                    {
+                        COMPARE.map((item, idx) => (
+                            <S.CompareItem key={idx}>
+                                <span
+                                    className="typo-title-1"
+                                    style={{color: "var(--color-text-primary)"}}
+                                >{item.title}</span>
+                                <span
+                                    className="typo-content-2"
+                                    style={{color: "var(--color-text-default)"}}
+                                >{item.description}</span>
+                            </S.CompareItem>
+                        ))
+                    }
+                </S.CompareArea>
+                <span
+                    className="typo-content-3"
+                    style={{color: "var(--color-text-label)"}}
+                >별도의 비교 설명이 등록되어 있지 않은 경우에도 두 사전의 상세 콘텐츠를 비교할 수 있습니다.</span>
             </PS.Section>
             <PS.Section>
                 <PS.TitleText>추천하는 사전 활용 방법</PS.TitleText>

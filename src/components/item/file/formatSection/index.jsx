@@ -48,7 +48,7 @@ const FormatSection = ({ id, item }) => {
                                             }}
                                         >
                                             <div
-                                                className="typo-title-2"
+                                                className="typo-title-1"
                                                 style={{
                                                     color: "var(--color-text-primary)",
                                                     whiteSpace: "normal",
