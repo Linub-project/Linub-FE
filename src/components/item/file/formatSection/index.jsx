@@ -21,6 +21,7 @@ const FormatSection = ({ id, item }) => {
                     borderRadius: "6px",
                     overflow: "hidden",
                     paddig: "12px",
+                    marginTop: "12px"
                 }}
             >
                 <table
@@ -42,7 +43,8 @@ const FormatSection = ({ id, item }) => {
                                                 display: "flex",
                                                 flexDirection: "column",
                                                 width: "100%",
-                                                gap: "8px"
+                                                gap: "8px",
+                                                textAlign: "left"
                                             }}
                                         >
                                             <div
