@@ -103,3 +103,51 @@ export const Description = styled.span`
     overflow-wrap: anywhere;
     font-weight: 300;
 `;
+
+export const Header = styled.div`
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+`;
+
+export const ToggleButton = styled.button`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: ${({ $isOpen }) => $isOpen ? "8px" : "0"};
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text-default);
+    cursor: pointer;
+    transition: var(--transition-default);
+
+    &:hover {
+        color: var(--color-primary);
+        background-color: var(--color-primary-bg);
+        border-color: var(--color-primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+`;
+
+export const ToggleArrow = styled.span`
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: ${({ $isOpen }) =>
+        $isOpen
+            ? "translateY(2px) rotate(225deg)"
+            : "translateY(-2px) rotate(45deg)"
+    };
+    transition: transform 0.2s ease;
+`;
