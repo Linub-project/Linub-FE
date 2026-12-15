@@ -92,3 +92,66 @@ export const RelationItem = styled.div`
         border: 1px solid var(--color-primary);
     }
 `
+
+export const NavigationArea = styled.div`
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+`
+
+export const NavigationItem = styled.button`
+    display: flex;
+    justify-content: ${({ $next }) => $next ? "flex-end" : "flex-start"};
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    justify-self: ${({ $next }) => $next ? "end" : "start"};
+    padding: 4px 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+
+    &:hover span {
+        color: var(--color-primary);
+    }
+
+    &:hover > span {
+        transform: translateX(${({ $next }) => $next ? "4px" : "-4px"});
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 4px;
+    }
+`
+
+export const NavigationText = styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: ${({ $next }) => $next ? "flex-end" : "flex-start"};
+    text-align: ${({ $next }) => $next ? "right" : "left"};
+    gap: 4px;
+    min-width: 0;
+`
+
+export const NavigationLabel = styled.span`
+    color: var(--color-text-label);
+    transition: var(--transition-default);
+`
+
+export const NavigationTitle = styled.span`
+    color: var(--color-text-primary);
+    overflow-wrap: anywhere;
+    transition: var(--transition-default);
+`
+
+export const NavigationArrow = styled.span`
+    flex-shrink: 0;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--color-text-default);
+    transition: var(--transition-default);
+`
