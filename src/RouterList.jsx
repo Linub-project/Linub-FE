@@ -72,10 +72,10 @@ export const RouterList = () => [
 
       {
         path: "/exam",
-        element: <Navigate to="/exam/entry" replace />
+        element: <Navigate to="/exam/entry/:mode?" replace />
       },
       {
-        path: "/exam/entry",
+        path: "/exam/entry/:mode?",
         element: <ExamEntryPage />
       },
       {

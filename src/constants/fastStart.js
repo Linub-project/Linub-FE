@@ -18,7 +18,7 @@ export const FastStartMenu = [
         title: "모의시험",
         description: "리눅스마스터 모의 시험",
         color: "danger",
-        path: "/exam/entry?mode=mock"
+        path: "/exam/entry/MOCK"
     },
     {
         icon: "⌨️",
