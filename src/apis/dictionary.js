@@ -50,7 +50,15 @@ export const getDictionaryComparison = (leftId, rightId) => {
 }
 
 export const getDictionaryGraph = (dictionaryType) => {
-    return publicApi.get("/api/v1/dictionaries/total", {
+    return publicApi.get("/api/v1/dictionaries/total/graph", {
+        params: {
+            dictionaryType
+        }
+    });
+}
+
+export const getDictionaryFolder = (dictionaryType) => {
+    return publicApi.get("/api/v1/dictionaries/total/folder", {
         params: {
             dictionaryType
         }
