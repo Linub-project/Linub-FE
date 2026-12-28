@@ -59,7 +59,6 @@ const ExamEntry = () => {
                     />
                     <PdfSection
                         mode={mode}
-                        scope={scope}
                         selectedSubjectIds={selectedSubjectIds}
                         exam={exam}
                         count={count}

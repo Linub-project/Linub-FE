@@ -8,7 +8,6 @@ import * as S from "./styles";
 
 const PdfSection = ({
     mode,
-    scope,
     selectedSubjectIds,
     exam,
     count,
@@ -21,7 +20,7 @@ const PdfSection = ({
     const [buttonText, setButtonText] = useState("PDF 생성");
     const [isLoading, setIsLoading] = useState(false);
 
-    if(mode === "FREE" && (!scope || selectedSubjectIds.length === 0)) {
+    if(mode === "FREE" && (selectedSubjectIds.length === 0)) {
         return;
     } else if(mode === "MOCK" && !exam.id) {
         return;
@@ -36,7 +35,6 @@ const PdfSection = ({
         try {
             const request = {
                 id: exam.id,
-                scope: scope,
                 type: "MULTIPLE",
                 ids: selectedSubjectIds,
                 count: count,
