@@ -67,7 +67,7 @@ const GraphView = ({data}) => {
                     graphData={data}
                     width={size.width}
                     height={size.height}
-                    backgroundColor="var(--color-bg-subtle)"
+                    backgroundColor="var(--color-bg)"
                     minZoom={0.1}
                     maxZoom={12}
                     nodeRelSize={5}
