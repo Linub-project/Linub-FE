@@ -11,11 +11,63 @@ export const Container = styled.div`
 `
 
 export const SubContainer = styled.div`
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
     height: 60px;
+`
+
+export const NotificationArea = styled.div`
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @media (max-width: ${breakpoint.small}) {
+        position: static;
+    }
+`
+
+export const NotificationButton = styled.button`
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background-color: ${({ $isOpen }) =>
+        $isOpen
+            ? "var(--color-bg-subtle)"
+            : "transparent"
+    };
+    cursor: pointer;
+    transition: var(--transition-default);
+
+    &:hover {
+        background-color: var(--color-bg-subtle);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+`
+
+export const NotificationBadge = styled.span`
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--white);
+    border-radius: 50%;
+    background-color: var(--color-primary);
 `
 
 export const LeftArea = styled.div`

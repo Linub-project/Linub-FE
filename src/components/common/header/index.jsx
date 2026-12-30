@@ -1,12 +1,14 @@
+import * as N from "@/apis/notification";
 import bell_active from "@/assets/icon/icon_bell_active.svg";
+import bell_disabled from "@/assets/icon/icon_bell_disabled.svg";
 import magnify from "@/assets/icon/icon_magnify.svg";
 import logo from "@/assets/logo.svg";
 import Button from "@/components/common/button/default";
-import IconButton from "@/components/common/button/icon";
+import NotificationPanel from "@/components/common/header/notification";
 import ProfileImage from "@/components/common/profile";
 import { MENU } from "@/constants/menu.js";
 import { useAuth } from "@/contexts/authContext";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import * as S from "./styles";
 
@@ -20,11 +22,84 @@ const Header = () => {
     const location = useLocation();
     const [selectedMenu, setSelectedMenu] = useState("HOME");
     const [keyword, setKeyword] = useState("");
+    const [notifications, setNotifications] = useState([]);
+    const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+    const [isNotificationBusy, setIsNotificationBusy] = useState(false);
+    const [notificationError, setNotificationError] = useState("");
+
+    const notificationRef = useRef(null);
+
+    const hasUnreadNotification = notifications.some(
+        item => !item.isRead
+    );
 
     const handleMenuSelect = (key, path) => {
         setSelectedMenu(key);
         navigate(`/${path}`);
     }
+
+    useEffect(() => {
+        if (!isAuthReady) return;
+
+        if (!isAuthenticated) {
+            setNotifications([]);
+            setIsNotificationOpen(false);
+            return;
+        }
+
+        let cancelled = false;
+
+        const fetchNotifications = async () => {
+            try {
+                const response = await N.getAllMyNotification();
+
+                if (!cancelled) {
+                    setNotifications(response.data ?? []);
+                    setNotificationError("");
+                }
+            } catch (error) {
+                if (!cancelled) {
+                    setNotificationError("알림을 불러오지 못했습니다.");
+                }
+            }
+        };
+
+        fetchNotifications();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [isAuthReady, isAuthenticated, user?.id, isNotificationOpen]);
+
+    useEffect(() => {
+        if (!isNotificationOpen) return;
+
+        const handleOutsideClick = (event) => {
+            if (
+                notificationRef.current &&
+                !notificationRef.current.contains(event.target)
+            ) {
+                setIsNotificationOpen(false);
+            }
+        };
+
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                setIsNotificationOpen(false);
+                notificationRef.current
+                    ?.querySelector("button")
+                    ?.focus();
+            }
+        };
+
+        document.addEventListener("pointerdown", handleOutsideClick);
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.removeEventListener("pointerdown", handleOutsideClick);
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [isNotificationOpen]);
 
     useEffect(() => {
         const fetchSelectedMenu = () => {
@@ -47,6 +122,51 @@ const Header = () => {
 
         fetchSelectedMenu();
     }, [location.pathname]);
+
+    const handleNotificationRead = async (item) => {
+        if (isNotificationBusy || item.isRead) return;
+
+        setIsNotificationBusy(true);
+        setNotificationError("");
+
+        try {
+            await N.readNotification(item.id);
+
+            setNotifications(prev =>
+                prev.map(notification =>
+                    notification.id === item.id
+                        ? { ...notification, isRead: true }
+                        : notification
+                )
+            );
+        } catch (error) {
+            setNotificationError("알림 읽음 처리에 실패했습니다.");
+        } finally {
+            setIsNotificationBusy(false);
+        }
+    };
+
+    const handleNotificationReadAll = async () => {
+        if (isNotificationBusy || !hasUnreadNotification) return;
+
+        setIsNotificationBusy(true);
+        setNotificationError("");
+
+        try {
+            await N.readAllNotifications();
+
+            setNotifications(prev =>
+                prev.map(item => ({
+                    ...item,
+                    isRead: true
+                }))
+            );
+        } catch (error) {
+            setNotificationError("알림 읽음 처리에 실패했습니다.");
+        } finally {
+            setIsNotificationBusy(false);
+        }
+    }
 
     const handleSubmit = () => {
         const value = keyword.trim();
@@ -95,7 +215,36 @@ const Header = () => {
                         />
                     </S.SearchArea>
                     {
-                        isAuthReady  && isAuthenticated && <IconButton icon={bell_active} />
+                        isAuthReady && isAuthenticated && (
+                            <S.NotificationArea ref={notificationRef}>
+                                <S.NotificationButton
+                                    type="button"
+                                    aria-label="알림"
+                                    aria-expanded={isNotificationOpen}
+                                    $isOpen={isNotificationOpen}
+                                    onClick={() => setIsNotificationOpen(prev => !prev)}
+                                >
+                                    <img
+                                        src={hasUnreadNotification ? bell_active : bell_disabled}
+                                        alt=""
+                                    />
+
+                                    {hasUnreadNotification && (
+                                        <S.NotificationBadge />
+                                    )}
+                                </S.NotificationButton>
+
+                                {isNotificationOpen && (
+                                    <NotificationPanel
+                                        notifications={notifications}
+                                        onRead={handleNotificationRead}
+                                        onReadAll={handleNotificationReadAll}
+                                        busy={isNotificationBusy}
+                                        error={notificationError}
+                                    />
+                                )}
+                            </S.NotificationArea>
+                        )
                     }
                     {isAuthReady && (
                         isAuthenticated ? (
