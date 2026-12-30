@@ -1,9 +1,7 @@
-
 import * as SS from "@/apis/search";
-import { TagChip } from "@/components/common/cardchip/CardChip";
 import EmptyStateGlobal from "@/components/common/emptyState/global";
 import Pagination from "@/components/common/pagination";
-import { getLegendStyle } from "@/utils/legendStyler";
+import { getCommunityBoardStyle } from "@/utils/communityBoardStyler";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as S from "./styles";
@@ -17,7 +15,7 @@ const PostSection = ({
 }) => {
     const navigate = useNavigate();
 
-    const [dictionaries, setDictionaries] = useState(null);
+    const [posts, setPosts] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [isError, setIsError] = useState(false);
 
@@ -28,8 +26,8 @@ const PostSection = ({
     useEffect(() => {
         let active = true;
 
-        const fetchDictionaries = async () => {
-            setDictionaries(null);
+        const fetchPosts = async () => {
+            setPosts(null);
             setIsError(false);
 
             if (!keyword.trim()) {
@@ -51,11 +49,11 @@ const PostSection = ({
                 );
 
                 if (active) {
-                    setDictionaries(response.data);
+                    setPosts(response.data);
                 }
             } catch (error) {
                 if (active) {
-                    console.error("사전 검색 실패:", error);
+                    console.error("게시글 검색 실패:", error);
                     setIsError(true);
                 }
             } finally {
@@ -65,14 +63,14 @@ const PostSection = ({
             }
         };
 
-        fetchDictionaries();
+        fetchPosts();
 
         return () => {
             active = false;
         };
     }, [keyword, currentPage, size]);
 
-    const items = dictionaries?.content ?? [];
+    const items = posts?.content ?? [];
 
     return (
         <S.Container>
@@ -83,15 +81,13 @@ const PostSection = ({
                         color: "var(--color-text-primary)"
                     }}
                 >게시글</p>
-                {!isLoading && dictionaries && (
+                {!isLoading && posts && (
                     <span
                         className="typo-content-3"
                         style={{
                             color: "var(--color-text-default)"
                         }}
-                    >
-                        총 {dictionaries.totalElements}개
-                    </span>
+                    >총 {posts.totalElements}개</span>
                 )}
             </S.Header>
             {!keyword.trim() ? (
@@ -112,61 +108,50 @@ const PostSection = ({
                 <>
                     <S.DictionaryList>
                         {items.map(item => {
-                            const style = getLegendStyle(item.type);
-                            return <S.DictionaryItem
-                                key={item.id}
-                                type="button"
-                                onClick={() =>
-                                    navigate(`/dictionary/item/${item.id}`)
-                                }
-                            >
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        gap: "8px"
-                                    }}
+                            const style = getCommunityBoardStyle(item.data.type);
+
+                            return (
+                                <S.DictionaryItem
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() =>
+                                        navigate(`/community/post/${item.id}`)
+                                    }
                                 >
-                                    <span
-                                        className="typo-content-3"
+                                    <div
                                         style={{
-                                            color: `var(${style.text})`,
-                                            backgroundColor: `var(${style.bg})`,
-                                            padding: "2px 6px"
+                                            display: "flex",
+                                            alignItems: "center",
+                                            gap: "8px"
                                         }}
-                                    >{item.type}</span>
-                                    
-                                </div>
-                                <span className="typo-title-1"
-                                    style={{color: "var(--color-primary)"}}
-                                >{item.topic}</span>
-                                <p
-                                    className="typo-content-2"
-                                    style={{
-                                        color: "var(--color-text-default)"
-                                    }}
-                                >{item.summary}</p>
-                                {
-                                    item.tags.length > 0 &&
-                                        <div
+                                    >
+                                        <span
+                                            className="typo-content-3"
                                             style={{
-                                                display: "flex",
-                                                flexWrap: "wrap",
-                                                gap: "8px"
+                                                color: `${style.text}`,
+                                                backgroundColor: `${style.bg}`,
+                                                padding: "2px 6px"
                                             }}
-                                        >{
-                                            item.tags.map((tag) => (
-                                                <TagChip key={tag.id}>
-                                                    {tag.name}
-                                                </TagChip>
-                                            ))
-                                        }</div>
-                                }
-                            </S.DictionaryItem>
+                                        >{item.data.typeName}</span>
+                                    </div>
+                                    <span
+                                        className="typo-title-1"
+                                        style={{
+                                            color: "var(--color-primary)"
+                                        }}
+                                    >{item.title}</span>
+                                    <p
+                                        className="typo-content-2"
+                                        style={{
+                                            color: "var(--color-text-default)"
+                                        }}
+                                    >{item.content}</p>
+                                </S.DictionaryItem>
+                            );
                         })}
                     </S.DictionaryList>
                     {isPreview ? (
-                        dictionaries.totalElements > size && (
+                        posts.totalElements > size && (
                             <S.MoreButton
                                 type="button"
                                 onClick={onViewAll}
@@ -174,7 +159,7 @@ const PostSection = ({
                         )
                     ) : (
                         <Pagination
-                            page={dictionaries}
+                            page={posts}
                             onChange={onPageChange}
                         />
                     )}

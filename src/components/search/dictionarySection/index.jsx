@@ -135,7 +135,19 @@ const DictionarySection = ({
                                             padding: "2px 6px"
                                         }}
                                     >{item.type}</span>
-                                    
+                                    {
+                                        item.categories.map((c) => (
+                                            <div
+                                                key={c.id}
+                                                className="typo-content-3"
+                                                style={{
+                                                    color: "var(--color-text-default)",
+                                                    backgroundColor: "var(--color-bg-subtle)",
+                                                    padding: "2px 6px"
+                                                }}
+                                            >{c.code}</div>
+                                        ))
+                                    }
                                 </div>
                                 <span className="typo-title-1"
                                     style={{color: "var(--color-primary)"}}
