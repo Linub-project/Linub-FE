@@ -1,4 +1,6 @@
 import * as A from "@/apis/admin";
+import Button from "@/components/common/button/default";
+import Input from "@/components/common/input/default";
 import { formatTime } from "@/utils/dateFormatter";
 import { useEffect, useState } from "react";
 import * as S from "./styles";
@@ -7,6 +9,7 @@ const AdminDashboard = ({menu}) => {
     const [stat, setStat] = useState({});
     const [lab, setLab] = useState({});
     const [now, setNow] = useState(Date.now());
+    const [message, setMessage] = useState("");
 
     const fetchDashboardStatistics = async () => {
         try {
@@ -38,6 +41,17 @@ const AdminDashboard = ({menu}) => {
             await navigator.clipboard.writeText(content);
         } catch (error) {
             alert("컨테이너 아이디 복사 실패");
+        }
+    }
+
+    const handleSubmit = async () => {
+        try {
+            const form = {
+                message: message
+            }
+            await A.broadcastMessage(form);
+            setMessage("");
+        } catch(error) {
         }
     }
 
@@ -323,6 +337,30 @@ const AdminDashboard = ({menu}) => {
                         </div>
                     )
                 }
+            </S.Section>
+            <S.Section>
+                <span
+                    className="typo-title-1"
+                    style={{color: "var(--color-text-default)"}}
+                >전체 메세지 발송</span>
+                <div
+                    style={{
+                        display: "flex",
+                        gap: "16px"
+                    }}
+                >
+                    <Input
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder="전송할 메세지를 입력하세요.."
+                    />
+                    <Button
+                        text="전송하기"
+                        disabled={!message}
+                        size="small"
+                        onClick={() => handleSubmit()}
+                    />
+                </div>
             </S.Section>
         </S.Container>
     );
