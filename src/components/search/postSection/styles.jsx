@@ -68,3 +68,13 @@ export const LoadingArea = styled.div`
     color: var(--color-text-default);
     font-size: 14px;
 `;
+
+export const PostContent = styled.p`
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    color: var(--color-text-default);
+    line-height: 1.6;
+`;
