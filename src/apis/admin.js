@@ -76,3 +76,7 @@ export const getAllUsers = (condition, pageable) => {
         }
     });
 }
+
+export const broadcastMessage = (form) => {
+    return api.post("/api/v1/admin/notifications/broadcast", form);
+}
