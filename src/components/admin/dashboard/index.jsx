@@ -216,7 +216,7 @@ const AdminDashboard = ({menu}) => {
                             <span
                                 className="typo-heading-2"
                                 style={{color: "var(--color-warning)"}}
-                            >0</span>
+                            >{stat.problemRequest}</span>
                             <span
                                 className="typo-content-3"
                             >명</span>
@@ -237,7 +237,28 @@ const AdminDashboard = ({menu}) => {
                             <span
                                 className="typo-heading-2"
                                 style={{color: "var(--color-warning)"}}
-                            >0</span>
+                            >{stat.certificationRequest}</span>
+                            <span
+                                className="typo-content-3"
+                            >명</span>
+                        </div>
+                    </S.AttentionCard>
+                    <S.AttentionCard>
+                        <span
+                            className="typo-title-1"
+                            style={{color: "var(--color-text-default)"}}
+                        >대기 중인 문의</span>
+                        <div
+                            style={{
+                                display: "flex",
+                                alignItems: "flex-end",
+                                gap: "2px"
+                            }}
+                        >
+                            <span
+                                className="typo-heading-2"
+                                style={{color: "var(--color-warning)"}}
+                            >{stat.inquiry}</span>
                             <span
                                 className="typo-content-3"
                             >명</span>

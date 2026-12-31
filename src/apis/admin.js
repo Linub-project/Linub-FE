@@ -66,6 +66,16 @@ export const updateProblem = (id, form) => {
     return api.put(`/api/v1/admin/problems/${id}`, form);
 }
 
+export const getAllProblemRequests = (pageable) => {
+    return api.get("/api/v1/admin/problem-requests/all", {
+        params: {
+            page: pageable.page,
+            size: pageable.size,
+            sort: `${pageable.sort},${pageable.direction}`
+        }
+    });
+}
+
 export const getAllUsers = (condition, pageable) => {
     return api.get("/api/v1/admin/users/all", {
         params: {

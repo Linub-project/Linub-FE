@@ -8,6 +8,7 @@ import AddFile from "@/components/admin/dictionaryManagement/addFile";
 import AdminProblemManagement from "@/components/admin/problemManagement";
 import AddProblem from "@/components/admin/problemManagement/addProblem";
 import AddProblemWithFile from "@/components/admin/problemManagement/addProblemWithFile";
+import AdminProblemRequestManagement from "@/components/admin/problemRequestManagement";
 import AdminStatisticManagement from "@/components/admin/statisticManagement";
 import AdminSupportManagement from "@/components/admin/supportManagement";
 import AdminUserManagement from "@/components/admin/userManagement";
@@ -61,6 +62,9 @@ const AdminPage = () => {
             }
 
             return <AdminProblemManagement menu={currentMenu} />;
+        }
+        if (category === "problem-request") {
+            return <AdminProblemRequestManagement menu={currentMenu} />;
         }
         if (category === "certification") {
             return <AdminCertificationManagement menu={currentMenu} />;
