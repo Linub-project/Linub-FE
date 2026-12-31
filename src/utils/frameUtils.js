@@ -1,0 +1,1 @@
+export const isEmbedded = () => window.self !== window.top;

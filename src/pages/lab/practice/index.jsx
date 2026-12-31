@@ -1,5 +1,6 @@
 import { getErrorMessage } from "@/apis/error";
 import * as L from "@/apis/lab";
+import LabPracticeDictionary from "@/components/labPractice/labPracticeDictionary";
 import LabPracticeEnvironment from "@/components/labPractice/labPracticeEnvironment";
 import LabPracticeRecommend from "@/components/labPractice/labPracticeRecommend";
 import LabPracticeStatus from "@/components/labPractice/labPracticeStatus";
@@ -110,6 +111,8 @@ const LabPracticePage = () => {
                     <LabPracticeRecommend
                         onCommandClick={handleCommandClick}
                     />
+
+                    <LabPracticeDictionary />
                 </S.LeftContainer>
                 <S.RightContainer>
                     <LabPracticeEnvironment session={session} />
