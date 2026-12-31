@@ -1,10 +1,10 @@
 import book_enable from "@/assets/icon/icon_book_enable.svg";
 import terminal from "@/assets/icon/icon_terminal.svg";
 import Button from "@/components/common/button/default";
+import { LAB_ENTRY_DESCRIPTION } from "@/constants/labEntryDescription";
 import { useNavigate } from "react-router-dom";
 import * as PS from "../styles";
 import * as S from "./styles";
-import { LAB_ENTRY_DESCRIPTION } from "@/constants/labEntryDescription";
 
 const EXP = [
     {

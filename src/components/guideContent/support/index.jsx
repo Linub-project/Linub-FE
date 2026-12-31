@@ -1,3 +1,5 @@
+import Button from "@/components/common/button/default";
+import { useNavigate } from "react-router-dom";
 import * as PS from "../styles";
 import * as S from "./styles";
 
@@ -42,6 +44,8 @@ const NOTICE = [
 ];
 
 const PrivateSupport = () => {
+    const navigate = useNavigate();
+    
     return (
         <PS.ContentContainer>
             <PS.Section>
@@ -129,6 +133,10 @@ const PrivateSupport = () => {
                     ))}
                 </ul>
             </PS.Section>
+            <Button
+                text="문의하기로 이동"
+                onClick={() => navigate("/support")}
+            />
         </PS.ContentContainer>
     );
 };
