@@ -5,12 +5,11 @@ import Image from "@/components/common/image";
 import { TextArea } from "@/components/common/input/textarea/styles";
 import Hr from "@/components/common/layout/hr";
 import Pagination from "@/components/common/pagination";
+import { CERTIFICATION } from "@/constants/certification";
 import { useToast } from "@/contexts/toastContext";
 import { DATE_FORMAT, formatDate } from "@/utils/dateFormatter";
 import { useEffect, useState } from "react";
 import * as S from "./styles";
-import { getCertificationStatusStyle } from "@/utils/certificationStatusStyler";
-import { CERTIFICATION } from "@/constants/certification";
 
 const AdminCertificationManagement = ({menu}) => {
     const { showToast } = useToast();
