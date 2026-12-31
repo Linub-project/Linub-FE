@@ -144,7 +144,7 @@ const Exam = () => {
                 <PS.ContentText>문제지를 PDF로 생성해 오프라인에서 학습할 수 있습니다. PDF 생성과 다운로드는 웹 시험 응시 및 자동 채점 기록과 구분됩니다.</PS.ContentText>
             </PS.Section>
             <Button
-                text="시험 안내로 이동"
+                text="시험 시작 화면으로 이동"
                 onClick={() => navigate("/exam")}
             />
         </PS.ContentContainer>

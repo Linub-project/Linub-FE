@@ -31,6 +31,12 @@ export const AMDIN_SIDEBAR = [
     },
     {
         id: 6,
+        key: "SUPPORT",
+        path: "support",
+        label: "문의 관리"
+    },
+    {
+        id: 7,
         key: "STATISTIC",
         path: "statistic",
         label: "통계"

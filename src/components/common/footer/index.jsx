@@ -4,10 +4,13 @@ import { FOOTER_MENU } from "@/constants/footerMenu";
 import { useToast } from "@/contexts/toastContext";
 import { useNavigate } from "react-router-dom";
 import * as S from "./styles";
+import { isEmbedded } from "@/utils/frameUtils";
 
 const Footer = () => {
     const navigate = useNavigate();
     const { showToast } = useToast();
+
+    if (isEmbedded()) return null;
 
     const handleNavigate = (menu) => {
         if(menu.thirdPath) {

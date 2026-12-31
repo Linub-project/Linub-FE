@@ -6,14 +6,15 @@ import AddComparison from "@/components/admin/dictionaryManagement/addComparison
 import AddConcept from "@/components/admin/dictionaryManagement/addConcept";
 import AddFile from "@/components/admin/dictionaryManagement/addFile";
 import AdminProblemManagement from "@/components/admin/problemManagement";
+import AddProblem from "@/components/admin/problemManagement/addProblem";
+import AddProblemWithFile from "@/components/admin/problemManagement/addProblemWithFile";
 import AdminStatisticManagement from "@/components/admin/statisticManagement";
+import AdminSupportManagement from "@/components/admin/supportManagement";
 import AdminUserManagement from "@/components/admin/userManagement";
 import WrongComponent from "@/components/common/wrong";
 import { AMDIN_SIDEBAR } from "@/constants/adminSidebar";
 import { useParams } from "react-router-dom";
 import * as S from "./styles";
-import AddProblem from "@/components/admin/problemManagement/addProblem";
-import AddProblemWithFile from "@/components/admin/problemManagement/addProblemWithFile";
 
 const AdminPage = () => {
     const { category, action } = useParams();
@@ -63,6 +64,9 @@ const AdminPage = () => {
         }
         if (category === "certification") {
             return <AdminCertificationManagement menu={currentMenu} />;
+        }
+        if (category === "support") {
+            return <AdminSupportManagement menu={currentMenu} />;
         }
         if (category === "statistic") {
             return <AdminStatisticManagement menu={currentMenu} />;

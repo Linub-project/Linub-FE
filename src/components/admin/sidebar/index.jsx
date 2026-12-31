@@ -28,6 +28,8 @@ const Sidebar = () => {
                     setSelectedMenu("PROBLEM");
                 } else if(location.pathname.startsWith("/admin/certification")) {
                     setSelectedMenu("CERTIFICATION");
+                } else if(location.pathname.startsWith("/admin/support")) {
+                    setSelectedMenu("SUPPORT")
                 } else if(location.pathname.startsWith("/admin/statistic")) {
                     setSelectedMenu("STATISTIC")
                 }

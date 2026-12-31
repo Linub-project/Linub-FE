@@ -38,9 +38,3 @@ export const StepCircle = styled.div`
     background-color: var(--color-primary);
     color: white;
 `
-
-export const CallOut = styled.div`
-    border-left: 2px solid var(--color-secondary);
-    background-color: var(--color-secondary-bg);
-    padding: 12px 16px;
-`

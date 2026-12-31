@@ -8,6 +8,7 @@ import NotificationPanel from "@/components/common/header/notification";
 import ProfileImage from "@/components/common/profile";
 import { MENU } from "@/constants/menu.js";
 import { useAuth } from "@/contexts/authContext";
+import { isEmbedded } from "@/utils/frameUtils";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import * as S from "./styles";
@@ -122,6 +123,8 @@ const Header = () => {
 
         fetchSelectedMenu();
     }, [location.pathname]);
+
+    if (isEmbedded()) return null;
 
     const handleNotificationRead = async (item) => {
         if (isNotificationBusy || item.isRead) return;

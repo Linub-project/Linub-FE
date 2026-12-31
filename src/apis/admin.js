@@ -80,3 +80,17 @@ export const getAllUsers = (condition, pageable) => {
 export const broadcastMessage = (form) => {
     return api.post("/api/v1/admin/notifications/broadcast", form);
 }
+
+export const getAllInquiry = (pageable) => {
+    return api.get("/api/v1/admin/supports/all", {
+        params: {
+            page: pageable.page,
+            size: pageable.size,
+            sort: `${pageable.sort},${pageable.direction}`
+        }
+    });
+}
+
+export const processInquiry = (uuid, form) => {
+    return api.patch(`/api/v1/admin/supports/${uuid}/process`, form);
+}
