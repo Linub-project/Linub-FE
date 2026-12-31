@@ -24,6 +24,8 @@ const Sidebar = () => {
                     setSelectedMenu("USER");
                 } else if(location.pathname.startsWith("/admin/dictionary")) {
                     setSelectedMenu("DICTIONARY");
+                } else if(location.pathname.startsWith("/admin/problem-request")) {
+                    setSelectedMenu("PROBLEM_REQUEST");
                 } else if(location.pathname.startsWith("/admin/problem")) {
                     setSelectedMenu("PROBLEM");
                 } else if(location.pathname.startsWith("/admin/certification")) {
