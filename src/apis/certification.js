@@ -4,6 +4,13 @@ export const getMyCertificationRequests = () => {
     return api.get("/api/v1/users/certifications/requests/all");
 }
 
+export const getCertificationImage = (id, { signal } = {}) => {
+    return api.get(`/api/v1/media/private/certification/${encodeURIComponent(id)}`, {
+        responseType: "blob",
+        signal
+    });
+};
+
 export const getMyCertifications = () => {
     return api.get("/api/v1/users/certifications/all");
 }

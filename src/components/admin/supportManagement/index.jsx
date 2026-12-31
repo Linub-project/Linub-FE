@@ -1,10 +1,10 @@
 import * as A from "@/apis/admin";
 import { getErrorMessage } from "@/apis/error";
 import Button from "@/components/common/button/default";
-import Image from "@/components/common/image";
 import { TextArea } from "@/components/common/input/textarea/styles";
 import Hr from "@/components/common/layout/hr";
 import Pagination from "@/components/common/pagination";
+import PrivateImage from "@/components/common/privateImage";
 import { useToast } from "@/contexts/toastContext";
 import { DATE_FORMAT, formatDate } from "@/utils/dateFormatter";
 import { useEffect, useState } from "react";
@@ -299,8 +299,10 @@ const AdminSupportManagement = ({ menu }) => {
                                             첨부 이미지
                                         </S.LabelText>
 
-                                        <Image
-                                            src={selectedItem.imageUrl}
+                                        <PrivateImage
+                                            fetchImage={A.getAdminSupportImage}
+                                            resourceKey={selectedItem.id}
+                                            revision={selectedItem.imageUrl}
                                             width="100%"
                                         />
                                     </S.DetailArea>

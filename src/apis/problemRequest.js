@@ -24,6 +24,13 @@ export const getProblemRequest = (id) => {
     return api.get(`/api/v1/problems/request/${id}`);
 }
 
+export const getProblemRequestImage = (id, { signal } = {}) => {
+    return api.get(`/api/v1/media/private/problem-request/${encodeURIComponent(id)}`, {
+        responseType: "blob",
+        signal
+    });
+};
+
 export const createProblemRequest = (form) => {
     return api.post(`/api/v1/problems/request`, form);
 }
