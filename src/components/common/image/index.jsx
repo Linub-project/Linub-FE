@@ -6,6 +6,7 @@ const IMAGE_BASE_URL = `${import.meta.env.VITE_BACKEND_URL}/images`;
 
 const Image = ({
     src,
+    objectUrl,
     alt = "이미지",
     width = "100%",
     height = "auto",
@@ -20,12 +21,12 @@ const Image = ({
     const [hasError, setHasError] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
 
-    const imageUrl = src ? `${IMAGE_BASE_URL}/${src}` : null;
+    const imageUrl = objectUrl ?? (src ? `${IMAGE_BASE_URL}/${src}` : null);
 
     useEffect(() => {
         setHasError(false);
         setIsOpen(false);
-    }, [src]);
+    }, [imageUrl]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -66,7 +67,7 @@ const Image = ({
                 $height={height}
                 $radius={radius}
             >
-                {src && !hasError ? (
+                {imageUrl && !hasError ? (
                     <S.Image
                         src={imageUrl}
                         alt={alt}

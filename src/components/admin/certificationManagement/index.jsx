@@ -1,10 +1,10 @@
 import * as C from "@/apis/certification";
 import { getErrorMessage } from "@/apis/error";
 import Button from "@/components/common/button/default";
-import Image from "@/components/common/image";
 import { TextArea } from "@/components/common/input/textarea/styles";
 import Hr from "@/components/common/layout/hr";
 import Pagination from "@/components/common/pagination";
+import PrivateImage from "@/components/common/privateImage";
 import { CERTIFICATION } from "@/constants/certification";
 import { useToast } from "@/contexts/toastContext";
 import { DATE_FORMAT, formatDate } from "@/utils/dateFormatter";
@@ -175,7 +175,13 @@ const AdminCertificationManagement = ({menu}) => {
                                 className="typo-content-3"
                             >
                                 <span style={{color: "var(--color-text-default)"}}>증빙 자료</span>
-                                <Image src={selectedItem.imageUrl} width="100%"/>
+                                <PrivateImage
+                                    fetchImage={C.getCertificationImage}
+                                    resourceKey={selectedItem.id}
+                                    revision={selectedItem.imageUrl}
+                                    enabled={Boolean(selectedItem.imageUrl)}
+                                    width="100%"
+                                />
                             </div>
                         }
                         {

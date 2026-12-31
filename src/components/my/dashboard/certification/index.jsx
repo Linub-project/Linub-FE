@@ -1,9 +1,9 @@
 import * as C from "@/apis/certification";
 import Button from "@/components/common/button/default";
 import EmptyStateGlobal from "@/components/common/emptyState/global";
-import Image from "@/components/common/image";
 import Input from "@/components/common/input/default";
 import Select from "@/components/common/input/select";
+import PrivateImage from "@/components/common/privateImage";
 import { CERTIFICATION } from "@/constants/certification";
 import { useToast } from "@/contexts/toastContext";
 import { getCertificationStatusStyle } from "@/utils/certificationStatusStyler";
@@ -266,8 +266,11 @@ const CertificationRequest = () => {
                                                     {openImageId === item.id ? "증빙 이미지 닫기" : "증빙 이미지 보기"}
                                                 </S.ImageButton>
                                                 {openImageId === item.id && (
-                                                    <Image
-                                                        src={item.imageUrl}
+                                                    <PrivateImage
+                                                        fetchImage={C.getCertificationImage}
+                                                        resourceKey={item.id}
+                                                        revision={item.imageUrl}
+                                                        enabled={Boolean(item.imageUrl)}
                                                         width="120px"
                                                         height="auto"
                                                     />

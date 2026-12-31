@@ -104,3 +104,10 @@ export const getAllInquiry = (pageable) => {
 export const processInquiry = (uuid, form) => {
     return api.patch(`/api/v1/admin/supports/${uuid}/process`, form);
 }
+
+export const getAdminSupportImage = (uuid, { signal } = {}) => {
+    return api.get(`/api/v1/admin/supports/${encodeURIComponent(uuid)}/image`, {
+        responseType: "blob",
+        signal
+    });
+};
